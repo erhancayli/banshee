@@ -8,7 +8,7 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
 
 ## Tasks
 
-- [ ] 1. Create project scaffold
+- [x] 1. Create project scaffold
   - Author `package.json` by hand with `vite`, `react`, `react-dom`, `typescript`, `vitest`, `fast-check`, `tsx`, `@types/node` as dependencies or devDependencies
   - Add `vite.config.ts`, `index.html`, `src/main.tsx` stub (minimum needed for Vite to resolve)
   - Author four tsconfig files: `tsconfig.json` (references only), `tsconfig.src.json` (noEmit, strict), `tsconfig.tests.json` (noEmit, vitest/globals, references src), `tsconfig.scripts.json` (noEmit, node types, references src); all use `tsBuildInfoFile` under `node_modules/.tmp/`
@@ -19,42 +19,42 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
   - Create empty placeholder directories: `src/dsp/`, `src/ghosts/`, `src/detectors/`, `tests/golden/`, `tests/unit/`, `public/samples/`
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9_
 
-- [ ] 2. Define shared TypeScript types
+- [x] 2. Define shared TypeScript types
   - Author `src/types.ts` with the exact interfaces from tech.md: `LineHz`, `Bearing`, `MachineProfile`, `Spectrum`, `OrderFeature`, `Features`, `Analysis`, `Evidence`, `Finding`, `Detector`
   - No implementation code — only type and interface declarations
   - _Requirements: 2.1, 2.2, 2.3_
 
-- [ ] 3. Implement FFT primitives
-  - [ ] 3.1 Implement `src/dsp/fft.ts`
+- [x] 3. Implement FFT primitives
+  - [x] 3.1 Implement `src/dsp/fft.ts`
     - `nextPow2(n)`: smallest power of two ≥ n
     - `fft(x: Float64Array)`: iterative Cooley-Tukey DIT — zero-pad to `nextPow2`, bit-reversal permutation, butterfly passes; return `{ re, im }`
     - `ifft(re, im)`: conjugate-trick inverse — negate im, forward fft, negate im output, divide by N, return real part only
     - `ifftComplex(re, im)`: same as ifft but return `{ re, im }` (full complex result); used by `envelopeSpectrum`
     - _Requirements: 3.1, 3.2, 3.3_
 
-  - [ ]* 3.2 Write property test P1 — FFT round-trip and Parseval
+  - [x] 3.2 Write property test P1 — FFT round-trip and Parseval
     - File: `tests/golden/p1-fft-roundtrip.test.ts`
     - **Property 1: FFT round-trip** — `max |ifft(fft(x).re, fft(x).im)[n] − x[n]| < 1e-9`; Parseval `Σ|X[k]|²/N ≈ Σx[n]²` within 1e-6
     - Arrays up to 2¹⁶; `{ numRuns: RUNS, seed: 42 }`
     - **Validates: Requirements 3.2, 3.3**
 
-- [ ] 4. Implement Welch amplitude spectrum
-  - [ ] 4.1 Implement `src/dsp/welch.ts`
+- [x] 4. Implement Welch amplitude spectrum
+  - [x] 4.1 Implement `src/dsp/welch.ts`
     - `welch(x, fs)`: `nper = nextPow2(Math.round(fs * 1.0))`, `hop = nper/2`, Hann window; full segments only (`s + nper <= x.length`); `accum[k] += re[k]² + im[k]²` (no division by nper inside loop); `S[k] = sqrt(accum[k]/nseg)`; if signal shorter than nper, use one padded segment; return `Spectrum` with `df = fs/nper`
     - _Requirements: 3.4, 3.5_
 
-  - [ ]* 4.2 Write property test P2 — Welch peak localization
+  - [x] 4.2 Write property test P2 — Welch peak localization
     - File: `tests/golden/p2-welch-peak.test.ts`
     - **Property 2: Welch peak localization** — pure tone at random `f0 ∈ [20, 0.4·fs]`, peak within ±1 bin of `f0`
     - **Validates: Requirements 3.5**
 
-- [ ] 5. Implement envelope spectrum
-  - [ ] 5.1 Implement `src/dsp/envelope.ts`
+- [x] 5. Implement envelope spectrum
+  - [x] 5.1 Implement `src/dsp/envelope.ts`
     - `envelopeSpectrum(x, fs)`: compute forward FFT of zero-padded record ONCE; candidate bands `[500,1500],[1000,3000],[2000,5000],[3000,8000],[5000,12000],[8000,18000]`; clip upper edges to `0.45·fs`; drop bands narrower than 500 Hz; for each band: copy spectrum, zero outside band, double bins 1..N/2−1, zero negative-freq bins, `ifftComplex`, trim to `x.length`; kurtosis = `mean(v⁴)/mean(v²)²` on centered `Re(a)`; best band: `e = sqrt(re²+im²)`, subtract mean; return `welch(e, fs)` merged with `{ band, kurtosis }`
     - _Requirements: 3.6_
 
-- [ ] 6. Implement prominence and search score
-  - [ ] 6.1 Implement `src/dsp/prominence.ts`
+- [x] 6. Implement prominence and search score
+  - [x] 6.1 Implement `src/dsp/prominence.ts`
     - `prom(f, S, f0)`: `h = max(0.01·f0, 1.5·df)`; peak = NaN-aware max in `[f0−h, f0+h]`; floor = NaN-aware median of context `[0.75·f0, 1.25·f0]` excluding peak window; return `20·log10(peak/floor)`; return −99 for empty or all-NaN windows
     - `searchScore(f, S, fp)`: `f* = NaN-aware argmax in [0.97·fp, 1.03·fp]`; `score = (prom(f*) + max(prom(2f*), prom(3f*))) / 2`; return `{ score, fStar }`
     - _Requirements: 3.7, 3.8_

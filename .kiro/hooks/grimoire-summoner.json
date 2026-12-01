@@ -2,14 +2,15 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "grimoire-summoner",
-      "trigger": "PostFileCreate",
+      "name": "dsp-quick-check",
+      "trigger": "PostFileSave",
       "action": {
-        "type": "agent",
-        "prompt": "A new grimoire page was just created. If the file is grimoire/_TEMPLATE.md, do nothing. Otherwise run the /summon workflow described in .kiro/steering/summon.md for this page, following the rules of the fault-engineer agent in .kiro/agents/fault-engineer.md."
+        "type": "command",
+        "command": "npm run test:unit"
       },
-      "description": "Turns a new grimoire page into a tested detector",
-      "matcher": "grimoire[\\\\/][^\\\\/]+\\.md$",
+      "description": "Runs fast unit tests when DSP, detector or ghost code changes",
+      "matcher": "src[\\\\/](dsp|detectors|ghosts)[\\\\/].+\\.ts$",
+      "timeout": 120,
       "enabled": true
     }
   ]

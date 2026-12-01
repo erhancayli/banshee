@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-after-task",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "npm run check"
+      },
+      "description": "After every spec task: golden-test guard, type check and fast tests",
+      "timeout": 600,
+      "enabled": true
+    }
+  ]
+}

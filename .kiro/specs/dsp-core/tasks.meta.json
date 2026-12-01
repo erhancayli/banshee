@@ -1,0 +1,134 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create project scaffold": [
+      {
+        "executionId": "cfc525b7-c4d3-472c-b772-604d352c6291",
+        "chatSessionId": "sess_b8797418-1865-4f79-90b1-2c3262a05a8a",
+        "timestamp": 1796138696259
+      },
+      {
+        "executionId": "cfc525b7-c4d3-472c-b772-604d352c6291",
+        "chatSessionId": "sess_b8797418-1865-4f79-90b1-2c3262a05a8a",
+        "timestamp": 1796139016536
+      }
+    ],
+    "2. Define shared TypeScript types": [
+      {
+        "executionId": "8ab5ed61-b3fd-4a89-bb98-91e3e7b22792",
+        "chatSessionId": "sess_b5342db5-2ac2-4457-8673-4b7025d2c793",
+        "timestamp": 1796140754644
+      },
+      {
+        "executionId": "8ab5ed61-b3fd-4a89-bb98-91e3e7b22792",
+        "chatSessionId": "sess_b5342db5-2ac2-4457-8673-4b7025d2c793",
+        "timestamp": 1796140794920
+      }
+    ],
+    "3. Implement FFT primitives": [
+      {
+        "executionId": "03be6068-d699-47e4-8bdb-e3990b8d8c8b",
+        "chatSessionId": "sess_50707e6f-b1ff-4aef-a2c3-0896f8ecbe9d",
+        "timestamp": 1796140887501
+      },
+      {
+        "executionId": "03be6068-d699-47e4-8bdb-e3990b8d8c8b",
+        "chatSessionId": "sess_50707e6f-b1ff-4aef-a2c3-0896f8ecbe9d",
+        "timestamp": 1796141044904
+      }
+    ],
+    "3.1 Implement `src/dsp/fft.ts`": [
+      {
+        "executionId": "03be6068-d699-47e4-8bdb-e3990b8d8c8b",
+        "chatSessionId": "sess_50707e6f-b1ff-4aef-a2c3-0896f8ecbe9d",
+        "timestamp": 1796140889780
+      },
+      {
+        "executionId": "03be6068-d699-47e4-8bdb-e3990b8d8c8b",
+        "chatSessionId": "sess_50707e6f-b1ff-4aef-a2c3-0896f8ecbe9d",
+        "timestamp": 1796141044761
+      }
+    ],
+    "4.1 Implement `src/dsp/welch.ts`": [
+      {
+        "executionId": "c2ae499b-c016-4fc2-9dbc-f8f3b4a0206d",
+        "chatSessionId": "sess_e2f0b36d-3c96-44f3-b104-f509a623d9ac",
+        "timestamp": 1796141212547
+      },
+      {
+        "executionId": "c2ae499b-c016-4fc2-9dbc-f8f3b4a0206d",
+        "chatSessionId": "sess_e2f0b36d-3c96-44f3-b104-f509a623d9ac",
+        "timestamp": 1796141533259
+      }
+    ],
+    "4. Implement Welch amplitude spectrum": [
+      {
+        "executionId": "c2ae499b-c016-4fc2-9dbc-f8f3b4a0206d",
+        "chatSessionId": "sess_e2f0b36d-3c96-44f3-b104-f509a623d9ac",
+        "timestamp": 1796141533440
+      }
+    ],
+    "3.2 Write property test P1 — FFT round-trip and Parseval": [
+      {
+        "executionId": "4d3937a5-dfd5-4dc8-9ce9-ec57a82338ec",
+        "chatSessionId": "sess_2e27d403-95ec-46be-a207-83fc16aee157",
+        "timestamp": 1796141896942
+      },
+      {
+        "executionId": "4d3937a5-dfd5-4dc8-9ce9-ec57a82338ec",
+        "chatSessionId": "sess_2e27d403-95ec-46be-a207-83fc16aee157",
+        "timestamp": 1796141952622
+      }
+    ],
+    "4.2 Write property test P2 — Welch peak localization": [
+      {
+        "executionId": "6ca10db2-5785-4543-978d-9f40eb921398",
+        "chatSessionId": "sess_1491b6ba-9bf6-4533-994c-c90250f703ac",
+        "timestamp": 1796142012297
+      },
+      {
+        "executionId": "6ca10db2-5785-4543-978d-9f40eb921398",
+        "chatSessionId": "sess_1491b6ba-9bf6-4533-994c-c90250f703ac",
+        "timestamp": 1796142081070
+      }
+    ],
+    "5.1 Implement `src/dsp/envelope.ts`": [
+      {
+        "executionId": "73cf1f69-bc60-4029-9d0a-592e6f7f4789",
+        "chatSessionId": "sess_2601f824-9d9a-43c5-8664-3a5135f90a5e",
+        "timestamp": 1796142340491
+      },
+      {
+        "executionId": "73cf1f69-bc60-4029-9d0a-592e6f7f4789",
+        "chatSessionId": "sess_2601f824-9d9a-43c5-8664-3a5135f90a5e",
+        "timestamp": 1796142421717
+      }
+    ],
+    "5. Implement envelope spectrum": [
+      {
+        "executionId": "73cf1f69-bc60-4029-9d0a-592e6f7f4789",
+        "chatSessionId": "sess_2601f824-9d9a-43c5-8664-3a5135f90a5e",
+        "timestamp": 1796142421880
+      }
+    ],
+    "6.1 Implement `src/dsp/prominence.ts`": [
+      {
+        "executionId": "a314f954-1b66-4788-8980-02615717bfd7",
+        "chatSessionId": "sess_2b09c6ef-9e24-4880-8a0c-ab230eec0ec1",
+        "timestamp": 1796143617853
+      },
+      {
+        "executionId": "a314f954-1b66-4788-8980-02615717bfd7",
+        "chatSessionId": "sess_2b09c6ef-9e24-4880-8a0c-ab230eec0ec1",
+        "timestamp": 1796143702900
+      }
+    ],
+    "6. Implement prominence and search score": [
+      {
+        "executionId": "a314f954-1b66-4788-8980-02615717bfd7",
+        "chatSessionId": "sess_2b09c6ef-9e24-4880-8a0c-ab230eec0ec1",
+        "timestamp": 1796143703010
+      }
+    ]
+  }
+}
