@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "grimoire-summoner",
+      "trigger": "PostFileCreate",
+      "action": {
+        "type": "agent",
+        "prompt": "A new grimoire page was just created. If the file is grimoire/_TEMPLATE.md, do nothing. Otherwise run the /summon workflow described in .kiro/steering/summon.md for this page, following the rules of the fault-engineer agent in .kiro/agents/fault-engineer.md."
+      },
+      "description": "Turns a new grimoire page into a tested detector",
+      "matcher": "grimoire[\\\\/][^\\\\/]+\\.md$",
+      "enabled": true
+    }
+  ]
+}
