@@ -7,7 +7,7 @@ needs_baseline: true         # true if severity can only be judged against a hea
 signature:
   frequency: "formula in terms of fr, BPFO, BPFI, lineHz, blades, teeth"
   harmonics: [1, 2, 3]
-  rule: "precise detection rule using prom(), searchScore(), CFAR threshold, ΔN_k"
+  rule: "precise detection rule using prom(), searchScore(), CFAR threshold, order features L_k/P_k; baseline comparisons only as ratios between orders of the same recording (e.g. d12)"
 severity:
   watch_db: 6
   alarm_db: 10

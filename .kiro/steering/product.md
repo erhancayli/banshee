@@ -11,10 +11,15 @@ in plain language what is wrong, how sure it is, and what to do — before the m
 
 ## The story (Resurrection category)
 In Irish folklore the banshee wails to warn that a death is coming. Machines wail too, long before they die —
-but only master mechanics could hear it. For generations they diagnosed machines by ear, pressing a simple
-listening rod (the mechanic's stethoscope) against a bearing housing. That craft is disappearing with them, and
-the vibration analyzers that replaced it are expensive and need specialists.
-BANSHEE resurrects the master mechanic's ear in every phone, powered by modern signal processing.
+but only trained ears could hear it.
+- In the steam age, **wheeltappers** at railway stations walked the length of waiting trains striking each wheel
+  with a long-handled hammer: a sound wheel rings true, a cracked one sounds dull. They also felt the axle boxes
+  for hot bearings. Planned maintenance and trackside detectors have made the job largely redundant.
+- In workshops, master mechanics pressed a listening rod (the mechanic's stethoscope) against bearing housings
+  and diagnosed machines by ear. That craft is retiring with them, and the vibration analyzers that replaced it are
+  expensive and need specialists.
+BANSHEE resurrects this obsolete art of acoustic inspection — the wheeltapper's and the master mechanic's ear —
+in every phone, powered by modern signal processing.
 
 ## Why it matters (Potential Impact)
 - Unplanned downtime costs the world's 500 largest companies about $1.4 trillion a year (Siemens, True Cost of Downtime 2024).
@@ -27,6 +32,15 @@ BANSHEE resurrects the master mechanic's ear in every phone, powered by modern s
 2. Small factory / workshop owners with no reliability engineer.
 3. Engineering students learning machinery diagnostics (Ghost Lab).
 
+## Focus (judges value simple, focused solutions)
+The main flow is three steps and must stay that obvious: **choose a machine or a sample → listen → verdict**.
+Everything else (Ghost Lab, Grimoire, Engineer mode, baselines management) lives one level down in a menu.
+
+## Built to outlive the hackathon
+Open source (MIT). The grimoire is a community knowledge base: any engineer can add a fault page by pull request,
+and the `banshee-grimoire` Kiro Power lets other teams install the same "write a page → get a tested detector"
+workflow in their own projects.
+
 ## Core experience (MVP — must ship)
 1. **Machine card** — name, type, nominal speed (rpm), grid frequency (50/60 Hz), optional bearing geometry
    (presets + custom), optional fan blade count.
@@ -35,9 +49,11 @@ BANSHEE resurrects the master mechanic's ear in every phone, powered by modern s
 3. **The Banshee speaks (diagnosis)** — health state: *Silent* (healthy) / *Whispering* (watch) / *Wailing* (alarm).
    Each finding shows: plain-language explanation, confidence, evidence (marked peaks on the spectrum and
    envelope spectrum), recommended action. Always honest: show uncertainty, never claim more than the evidence.
-4. **Measured speed** — BANSHEE estimates the real shaft speed from the sound and shows it.
-5. **Healthy fingerprint (baseline)** — save a recording of the machine when healthy; later recordings are compared
-   order by order (dB change). This is the most reliable way to judge severity with an uncalibrated microphone.
+4. **Measured speed** — BANSHEE estimates the real shaft speed from the sound and shows it with its confidence.
+   When confidence is low it says so and uses the nameplate speed instead of pretending.
+5. **Healthy fingerprint (baseline)** — save the machine's features when it is healthy; later recordings are compared
+   with ratio-based rules (how much one order grew relative to another), which ignore phone position and ambient
+   noise. This is the most reliable way to judge severity with an uncalibrated microphone.
 6. **Ghost Lab** — a fault simulator that synthesizes realistic faulty-machine sounds (imbalance, misalignment,
    bearing outer/inner race defects at any speed and noise level), plays them, and analyzes them. Used for teaching,
    demos and automated testing.
@@ -46,15 +62,31 @@ BANSHEE resurrects the master mechanic's ear in every phone, powered by modern s
    The app renders the grimoire so users can read why a fault happens and what to do.
 8. **Engineer mode** toggle — switches the spooky narrative to exact numbers (frequencies, prominence in dB,
    adaptive threshold, selected band, kurtosis).
+9. **"No machine nearby? Try a sample"** — judges and new users can run a complete diagnosis instantly with bundled
+   samples: real recordings made by the team (healthy and faulty) and simulated ghosts (clearly labeled).
+10. **Private by design** — all analysis runs on the device; audio never leaves the phone (important for factories).
 
 ## Nice to have (only if time remains)
+- "Don't know the speed?" — wide search 300–3,600 rpm, result shown as "estimated — please confirm". Ship it only
+  after a property test proves it on ghosts; otherwise ask the user for the nameplate rpm.
 - Printable one-page report per machine ("Banshee report").
 - Trend chart per machine across recordings.
 - Offline support (PWA).
 
-## Design language
-- Dark, misty, Celtic-gothic but professional: deep night blue / charcoal background, spectral teal-green glow,
-  bone-white text, one accent red reserved for *Wailing*. No cartoon ghosts, no clip-art.
+## Design language — "Scare me, then make it easy"
+The judges asked for exactly this: a little mischief in the interface (a guiding ghost, error messages that make
+people laugh) while it is always obvious what to tap next, plus simple, focused solutions with a clean interface.
+- Dark, misty, Celtic-gothic: deep night blue / charcoal background, spectral teal-green glow, bone-white text,
+  one accent red reserved for *Wailing*. No clip-art, no copyrighted characters.
+- **The guide:** a small original banshee spirit (our own simple SVG: a wisp with two eyes and a flowing tail)
+  floats in a corner and guides each step in one short line: "Hold me against the machine. I'm listening…",
+  "Shh… the machine is whispering.", "It's wailing. Here's why."
+- **Mischievous microcopy for errors**, always followed by the fix:
+  too quiet → "Even a ghost can't hear that. Move closer.";
+  clipped → "You're shouting at me! Move the phone back a little.";
+  too short → "That séance ended too soon. Give me 10 seconds.";
+  microphone denied → "I can't hear without ears. Allow the microphone, or try a sample."
+- One primary button per screen; Engineer mode removes the theatre for professionals.
 - The spectrogram is the hero visual: rendered as glowing mist rising upward.
 - Signature moment: when a fault is found, its peaks light up on the spectrum and a soft wail animation plays
   (visual only by default; sound is opt-in).

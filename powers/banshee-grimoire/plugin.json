@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "banshee-grimoire",
+  "version": "0.1.0",
+  "description": "Teach Kiro new machine faults: interview a mechanical engineer, write a plain-English grimoire page, and summon a physics-based detector with a seeded fault simulator and property-based tests.",
+  "author": {
+    "name": "Erhan Çaylı",
+    "url": "https://github.com/erhancayli"
+  },
+  "keywords": ["grimoire", "banshee", "summon", "fault detector", "vibration", "bearing fault", "machine fault"],
+  "repository": "https://github.com/erhancayli/banshee",
+  "license": "MIT"
+}

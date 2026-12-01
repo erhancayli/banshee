@@ -15,11 +15,13 @@ Steps — do all of them, in order:
 3. Create `src/detectors/<id>.ts` implementing `Detector` from `src/types.ts`, using only the shared DSP primitives
    (`prom`, `searchScore`, CFAR threshold, orders, baseline deltas). Fill `explanation` and `action` from the page.
 4. Register it in `src/detectors/registry.ts`.
-5. Create `tests/properties/<id>.property.test.ts` with fast-check (`{ numRuns: 25, seed: 42 }`):
+5. Create `tests/properties/<id>.property.test.ts` with fast-check
+   (`{ numRuns: Number(process.env.PROPERTY_RUNS ?? 25), seed: 42 }`):
    - its own ghost is detected and ranked first for the page's stated speed and SNR ranges;
    - healthy ghosts never trigger it (≤ 1 hit in 50 seeded runs);
    - ghosts of the other registered faults do not rank it first.
-6. Run `npx vitest run tests/properties/<id>.property.test.ts tests/golden`. Fix the detector until green.
+6. Run `npx vitest run tests/properties/<id>.property.test.ts tests/golden` (fast config). Fix the detector until
+   green, then confirm with `npx vitest run --config vitest.full.config.ts tests/properties/<id>.property.test.ts`.
    Never weaken golden tests.
 7. Update the "Fault catalog" table in `README.md` (id, name, domain, signature, number of properties).
 8. Reply with a short summary: files created, properties verified, any limitation found.

@@ -35,3 +35,6 @@ common hidden cause of repeated bearing failures.
 ## Notes for the detector
 - If many harmonics rise together, prefer mechanical looseness.
 - In fan/pump machines with 2 blades/vanes, blade pass also falls on 2×: mention this possibility.
+- 2-pole motors on a 50 Hz grid run at ~2950–2990 rpm, so 2× (≈ 98–99.7 Hz) sits next to the 100 Hz magnetic hum.
+  The hum adds a constant level to 2×, which makes misalignment less sensitive on these machines: say so in the
+  explanation when 2× is within 2 Hz of a hum line.

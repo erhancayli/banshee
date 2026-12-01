@@ -9,8 +9,11 @@ inclusion: always
 - Canvas for the live spectrogram; SVG for spectrum/evidence charts (no chart libraries).
 - DSP runs in a **Web Worker** (`src/workers/analyze.worker.ts`) so the UI never freezes.
 - Tests: Vitest + fast-check (property-based). Deploy: Vercel or Netlify. License: MIT.
-- Persistence: localStorage for machine cards, baselines (store spectra, not raw audio) and history.
+- Persistence: localStorage for machine cards, baselines and history. A baseline stores only the small `Features`
+  object (speed, order levels/prominences, bearing scores — about 1 KB), never raw audio or full spectra.
   Wrap every storage call in try/catch.
+- Privacy: all analysis runs on the device; audio never leaves the phone. Say so in the UI.
+- UI language: English (submission materials must be in English).
 
 ## Audio capture (browser)
 - `getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } })`.
@@ -33,7 +36,8 @@ All functions pure, in `src/dsp/`, no DOM. Input: mono `Float32Array x`, sample 
 4. **Envelope spectrum** `envelopeSpectrum(x, fs)` (for bearing faults):
    - Candidate bands (Hz): [500,1500], [1000,3000], [2000,5000], [3000,8000], [5000,12000], [8000,18000];
      clip upper edges to 0.45·fs, drop bands narrower than 500 Hz.
-   - For each band: FFT of the zero-padded record, zero all bins outside the band, double bins 1..N/2−1, zero the
+   - Compute the forward FFT of the zero-padded record ONCE and reuse it for every band (performance).
+   - For each band: copy that spectrum, zero all bins outside the band, double bins 1..N/2−1, zero the
      negative-frequency bins, inverse FFT → analytic signal `a(t)` (trim padding).
      Band score = kurtosis of `Re(a)`: `E[(v−μ)^4] / E[(v−μ)^2]^2`.
    - Pick the band with maximum kurtosis. Envelope `e = |a|`, subtract its mean.
@@ -43,14 +47,27 @@ All functions pure, in `src/dsp/`, no DOM. Input: mono `Float32Array x`, sample 
    `prom = 20·log10(peak/floor)`. Empty window or context → −99.
 6. **Search score** `searchScore(f, S, fp)` (robust to ±3 % speed error): `f* = argmax S` within
    `[0.97·fp, 1.03·fp]`; `score = (prom(f*) + max(prom(2f*), prom(3f*))) / 2`. Return `{ score, fStar }`.
-7. **Speed estimation** `estimateSpeed(raw, nominalHz)`:
-   - Coarse: grid-search `fr` over `[0.90, 1.10]·nominalHz` with step `df/4`, maximize
-     `Σ_{k=1..5} max(prom(k·fr), 0)` on the raw Welch spectrum. If the best sum < 15 dB return the nominal speed
-     with `confidence: 'low'`.
-   - Refine: for each harmonic k = 1..5, find the max bin `j` within `k·fr ± max(0.01·k·fr, 1.5·df)`; skip it if
-     `prom < 10 dB`. Parabolic interpolation on log magnitude: `a,b,c = ln S[j−1], ln S[j], ln S[j+1]`,
-     `δ = 0.5·(a − c)/(a − 2b + c)`, harmonic estimate `(f[j] + δ·df)/k`. Result = prominence-weighted mean of the
-     estimates (fallback: coarse value), `confidence: 'high'`. Prototype: max error 0.03 % across 60 random cases.
+7. **Speed estimation** `estimateSpeed(raw, nominalHz, lineHz)` (re-validated after two bugs were found; follow exactly):
+   - **Mains-hum masking:** make a copy of the raw spectrum in which bins within `±1.5·df` of every hum line
+     `m·2·lineHz` (100, 200, 300 … Hz on a 50 Hz grid, up to 2 kHz) are marked missing (NaN). `prom` and the peak
+     search must ignore missing bins (NaN-aware max/median; all-missing window or context → −99). Use this masked
+     copy ONLY for speed estimation; features in step 10 use the unmasked spectrum.
+     (Without masking, a phone-like 1450 rpm recording read 1468 rpm because 4× ≈ 97 Hz was pulled toward 100 Hz.)
+   - **Coarse:** grid-search `g` over `[0.88, 1.13]·nominalHz` (covers a nominal that is up to 10 % off in either
+     direction) with step `df/4`, maximize `Σ_{k=1..5} max(prom(k·g) − 6, 0)`. The −6 dB offset stops noise-level
+     bumps from adding up (without it, a machine with a single strong harmonic was sometimes estimated 4.6 % off).
+     If the best sum < 10 → return the nominal speed, `confidence: 'low'`.
+   - **Refine:** for each harmonic k = 1..5: `j` = max non-missing bin within `k·coarse ± max(0.01·k·coarse, 1.5·df)`.
+     Use it only if `j` is a true local maximum (`S[j] ≥ S[j−1]` and `S[j] ≥ S[j+1]`, neighbours not missing),
+     `prom ≥ 10 dB`, and the parabola is concave: `a,b,c = ln S[j−1], ln S[j], ln S[j+1]`, `den = a − 2b + c < 0`.
+     `δ = clamp(0.5·(a − c)/den, −0.5, 0.5)`; harmonic estimate `(f[j] + δ·df)/k`.
+     (Without the local-max/concavity/clamp guards the estimate exploded to 72 % error in some cases.)
+   - Result = prominence-weighted mean of the harmonic estimates, `confidence: 'high'`. If no harmonic qualified,
+     return the coarse value with `confidence: 'low'` — be honest instead of guessing.
+   - Validated: 'high' estimates within 0.15 % in 300 phone-like cases (1× attenuated 25 dB, 100 Hz hum present,
+     machines at 980–2970 rpm, nominal off by up to ±10 %); 'low' estimates within 2.3 % (the bearing search
+     tolerates 3 %); pure harmonic series within 0.04 %. Typical 'low' case: a 2-pole motor at ~2970 rpm whose 2×
+     (≈ 99 Hz) sits inside the masked 100 Hz hum — physically inseparable with 1-second segments.
 8. **Bearing kinematics** (n balls, ball diameter d, pitch diameter D, contact angle φ, shaft frequency fr),
    `c = (d/D)·cos φ`:
    - BPFO = n/2 · fr · (1 − c)  BPFI = n/2 · fr · (1 + c)
@@ -109,29 +126,73 @@ interface Bearing { n: number; dMm: number; DMm: number; phiDeg: number; label?:
 interface MachineProfile { id: string; name: string; type: 'motor'|'pump'|'fan'|'gearbox'|'other';
   rpmNominal: number; lineHz: LineHz; bearing?: Bearing; blades?: number; teeth?: number }
 interface Spectrum { f: Float64Array; S: Float64Array; df: number }
+interface OrderFeature { k: number; levelDb: number; promDb: number }   // k = 0.5, 1, 1.5, 2, 2.5, 3 … 10
+interface Features { speedHz: number; orders: OrderFeature[];
+  bearing?: { threshold: number; scores: Record<'BPFO'|'BPFI', { score: number; fStar: number }> };
+  recordedAt: string }                                                     // small: this is what a baseline stores
 interface Analysis { fs: number; raw: Spectrum; env: Spectrum & { band: [number, number]; kurtosis: number };
-  speedHz: number; speedConfidence: 'high'|'low'; quality: { durationS: number; clipped: boolean; rmsDbfs: number } }
+  speedHz: number; speedConfidence: 'high'|'low'; quality: { durationS: number; clipped: boolean; rmsDbfs: number };
+  features: Features }
 interface Evidence { label: string; freqHz: number; promDb: number; deltaDb?: number }
 interface Finding { faultId: string; name: string; family: 'shaft'|'bearing'|'electrical'|'flow'|'gear';
   score: number; threshold: number; confidence: number; severity?: 'watch'|'alarm';
   evidence: Evidence[]; explanation: string; action: string }
 interface Detector { id: string; family: Finding['family'];
-  detect(a: Analysis, m: MachineProfile, baseline?: Analysis): Finding | null }
+  detect(a: Analysis, m: MachineProfile, baseline?: Features): Finding | null }
 ```
 Detectors live in `src/detectors/<grimoire-id>.ts` and are registered in `src/detectors/registry.ts`.
 
-## Required properties (fast-check; heavy DSP properties use `{ numRuns: 25, seed: 42 }`, 6-second signals)
+## Test configuration (keep the agent loop fast)
+- Property tests read their run count from `process.env.PROPERTY_RUNS` (default 25) and always use `seed: 42`.
+- `vitest.config.ts` sets `test.env.PROPERTY_RUNS = '5'` → `npm test` is the FAST suite used by hooks.
+- `vitest.full.config.ts` sets it to `'25'` → `npm run test:full` is the thorough suite (run before each commit/push).
+- npm scripts:
+  - `test` (fast suite), `test:full`, `test:unit` (`vitest run tests/unit`)
+  - `typecheck`: `tsc -b` (the Vite React-TS template uses project references; `tsc --noEmit` at the root checks
+    nothing). Make sure `tests/` and `scripts/` are covered by a tsconfig too.
+  - `guard:golden`: `node scripts/guard-golden.mjs` — runs `git diff --name-only -- tests/golden`; if any golden test
+    changed since the last commit it prints "Golden properties are protected: revert tests/golden
+    (git restore tests/golden) and fix the code instead" and exits with code 1.
+  - `check`: `npm run guard:golden && npm run typecheck && npm test` (used by the Post Task Execution hook)
+  - `samples`: `tsx scripts/make-samples.ts` (add `tsx` as a dev dependency)
+- npm runs scripts with cmd.exe on Windows, so `&&` inside package.json scripts is fine, but hook commands and
+  terminal commands must not use `&&` (Windows PowerShell 5.1 does not support it): call npm scripts instead.
+
+## Project safety (read before any scaffolding)
+- The repository already contains `.kiro/`, `grimoire/`, `powers/`, `LICENSE` and `README.md`. Never delete, move
+  or overwrite them.
+- NEVER run `npm create vite` (or any scaffolder) in the repository root: in a non-empty folder it offers
+  "Remove existing files and continue" and `--overwrite` deletes everything except `.git`. Create the Vite files
+  by hand (package.json, vite.config.ts, tsconfig files, index.html, src/main.tsx) or scaffold into a temporary
+  folder outside the repo and copy only the needed files in.
+- Commit before large changes so anything can be restored with `git restore`.
+
+## Grimoire in the app
+Load the pages at build time: `import.meta.glob('/grimoire/*.md', { query: '?raw', import: 'default', eager: true })`,
+skip `_TEMPLATE.md`, parse the frontmatter, render the four sections.
+
+## Demo samples (judges may test the app without any machine)
+- `scripts/make-samples.ts` uses the ghost simulator to write 10-second 48 kHz mono 16-bit PCM WAV files to `public/samples/`:
+  outer race (6205, 1450 rpm), inner race, a healthy/imbalanced pair, a healthy/misaligned pair.
+- Real recordings made by the team (healthy + faulty machine) are also stored in `public/samples/` with a
+  `samples.json` manifest (file, title, machine profile, which file is the baseline, real vs simulated).
+- Home screen: "No machine nearby? Try a sample" — loads a sample (and its baseline) and runs the full diagnosis.
+
+## Required properties (fast-check; heavy DSP properties use `{ numRuns: PROPERTY_RUNS, seed: 42 }`, 6-second signals)
 1. FFT round trip: `ifft(fft(x)) ≈ x` (max abs error < 1e-9); Parseval holds within 1e-6 relative.
 2. Pure tone at random f ∈ [20, 0.4·fs]: Welch peak within ±1 bin of f.
 3. Bearing identities: `BPFO + BPFI = n·fr`, `FTF = BPFO / n` (relative error < 1e-12).
 4. Speed: harmonic series k = 1..5 (fundamental attenuated up to 30 dB to mimic microphone roll-off) + noise →
-   `estimateSpeed` within ±0.5 % of truth for any nominal within ±10 %.
+   `estimateSpeed` returns `confidence: 'high'` and is within ±0.5 % of truth for any nominal within ±10 %.
 5. Detection: for random fr ∈ [10, 50] Hz, f_res ∈ [2.5, 7] kHz, SNR ≥ −10 dB, nominal speed error ≤ 3 %:
    outer-race ghost → BPFO ranked first; inner-race ghost → BPFI ranked first.
 6. False alarms: across 50 seeded healthy ghosts at SNR ∈ {5, −5, −15} dB, at most 1 bearing finding.
 7. Every grimoire detector: its own ghost is detected and ranked first; healthy ghosts do not trigger it.
 8. Placement robustness: a healthy ghost compared with a healthy baseline of the same machine, re-recorded with
    an overall gain change of up to ±6 dB and a different noise seed, never raises a shaft finding.
+9. Mains-hum honesty: healthy ghosts at 980–2970 rpm on a 50 Hz grid with the 1× attenuated 25 dB (like a phone
+   microphone) and the 100 Hz hum present, nominal off by up to ±10 % → every `'high'` estimate is within ±0.5 %
+   and every `'low'` estimate is within ±3 % of the true speed.
 Golden property tests live in `tests/golden/` and must never be weakened to make code pass — fix the code.
 
 ## Performance
