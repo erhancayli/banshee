@@ -12,3 +12,4 @@ export { bearingKinematics } from './kinematics';
 export { cfarThreshold } from './cfar';
 export { shaftOrderFeatures } from './orders';
 export { qualityGates } from './quality';
+export { analyze } from './analyze';

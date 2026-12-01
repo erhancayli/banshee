@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "7.2 Write property test P4 — speed estimation accuracy": {
+      "status": "passed",
+      "lastRunTimestamp": 1796145038550
+    }
+  },
   "executionHistory": {
     "1. Create project scaffold": [
       {
@@ -207,6 +212,109 @@
         "executionId": "8890fc23-2d93-4b48-bf48-cd8ee2c9b2f6",
         "chatSessionId": "sess_ea3c078b-a62e-4847-bb47-fd01cae7af4d",
         "timestamp": 1796144544779
+      }
+    ],
+    "11. Implement full analysis pipeline and DSP index": [
+      {
+        "executionId": "4495fc4c-588d-4ec5-8117-b5e0d20568a5",
+        "chatSessionId": "sess_461a2cbf-71ab-42f5-b059-6e5387e06f9b",
+        "timestamp": 1796144674349
+      },
+      {
+        "executionId": "4495fc4c-588d-4ec5-8117-b5e0d20568a5",
+        "chatSessionId": "sess_461a2cbf-71ab-42f5-b059-6e5387e06f9b",
+        "timestamp": 1796144743610
+      }
+    ],
+    "12. Checkpoint — verify DSP layer": [
+      {
+        "executionId": "180e1a5b-f9dc-43f5-a0ac-e3dbbbaef9a7",
+        "chatSessionId": "sess_9e962f7c-b1a5-423d-9e9f-ce1eab91ab56",
+        "timestamp": 1796144847150
+      },
+      {
+        "executionId": "180e1a5b-f9dc-43f5-a0ac-e3dbbbaef9a7",
+        "chatSessionId": "sess_9e962f7c-b1a5-423d-9e9f-ce1eab91ab56",
+        "timestamp": 1796144887373
+      }
+    ],
+    "7.2 Write property test P4 — speed estimation accuracy": [
+      {
+        "executionId": "b6b07807-c3db-4775-97f7-5eb7bd9027c4",
+        "chatSessionId": "sess_acef20ce-201a-48b8-98bf-e54b88d173d3",
+        "timestamp": 1796144981303
+      },
+      {
+        "executionId": "b6b07807-c3db-4775-97f7-5eb7bd9027c4",
+        "chatSessionId": "sess_acef20ce-201a-48b8-98bf-e54b88d173d3",
+        "timestamp": 1796145047633
+      }
+    ],
+    "10.1 Implement `src/dsp/orders.ts`": [
+      {
+        "executionId": "7323b398-8781-4d73-b5fa-10417c9ee1c1",
+        "chatSessionId": "sess_c06f37b8-bbd3-4cb0-96a9-2392e43ea48e",
+        "timestamp": 1796145087366
+      },
+      {
+        "executionId": "7323b398-8781-4d73-b5fa-10417c9ee1c1",
+        "chatSessionId": "sess_c06f37b8-bbd3-4cb0-96a9-2392e43ea48e",
+        "timestamp": 1796145951263
+      }
+    ],
+    "10.2 Implement `src/dsp/quality.ts`": [
+      {
+        "executionId": "4abe2e71-cdd9-4006-aafc-1bff18afb711",
+        "chatSessionId": "sess_bd2fbad1-9767-45d8-9c53-de0effb06f93",
+        "timestamp": 1796145975132
+      },
+      {
+        "executionId": "4abe2e71-cdd9-4006-aafc-1bff18afb711",
+        "chatSessionId": "sess_bd2fbad1-9767-45d8-9c53-de0effb06f93",
+        "timestamp": 1796146009535
+      }
+    ],
+    "11.1 Implement `src/dsp/analyze.ts`": [
+      {
+        "executionId": "1c6e4105-6667-4401-ba30-789f8965f1ec",
+        "chatSessionId": "sess_7602f1a5-08dd-4637-9f16-089be6eaeaf4",
+        "timestamp": 1796146039750
+      },
+      {
+        "executionId": "1c6e4105-6667-4401-ba30-789f8965f1ec",
+        "chatSessionId": "sess_7602f1a5-08dd-4637-9f16-089be6eaeaf4",
+        "timestamp": 1796146109785
+      }
+    ],
+    "11.2 Author `src/dsp/index.ts` re-exporting all public functions from the dsp modules": [
+      {
+        "executionId": "29f25e72-a934-4d2e-b7d0-e965112403e1",
+        "chatSessionId": "sess_d80a4464-da6b-427e-96d2-4f51c7004d57",
+        "timestamp": 1796146150063
+      },
+      {
+        "executionId": "29f25e72-a934-4d2e-b7d0-e965112403e1",
+        "chatSessionId": "sess_d80a4464-da6b-427e-96d2-4f51c7004d57",
+        "timestamp": 1796146181270
+      }
+    ],
+    "13. Create empty detector registry": [
+      {
+        "executionId": "9fba295f-1e87-4d09-9003-54ef307de3f9",
+        "chatSessionId": "sess_832cd21a-6210-40fa-a6bc-85a24b699dc0",
+        "timestamp": 1796146239956
+      },
+      {
+        "executionId": "9fba295f-1e87-4d09-9003-54ef307de3f9",
+        "chatSessionId": "sess_832cd21a-6210-40fa-a6bc-85a24b699dc0",
+        "timestamp": 1796146288246
+      }
+    ],
+    "14. Implement ghost simulator — PRNG and healthy signal": [
+      {
+        "executionId": "ea3a6154-a278-4aab-b30e-f9cdec15286f",
+        "chatSessionId": "sess_5db217f0-df61-4b25-be2b-071b0b0f2de8",
+        "timestamp": 1796146317131
       }
     ]
   }

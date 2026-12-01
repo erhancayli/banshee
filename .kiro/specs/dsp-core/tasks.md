@@ -64,7 +64,7 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - `estimateSpeed(raw, nominalHz, lineHz)`: internal hum masking — NaN bins within `±1.5·df` of `m·2·lineHz` for m=1,2,… while ≤2000 Hz; coarse grid over `[0.88, 1.13]·nominalHz` step `df/4`, score = `Σ_{k=1..5} max(prom_masked(k·g)−6, 0)`; if best score < 10 → return `{ speedHz: nominalHz, confidence: 'low' }`; parabolic refinement: for k=1..5 find non-NaN local maximum, check concavity (`den = a−2b+c < 0`), clamp `δ ∈ [−0.5, 0.5]`, require prom ≥ 10 dB; prominence-weighted mean → `confidence: 'high'`; if no harmonic qualifies → return coarse with `'low'`
     - _Requirements: 3.9_
 
-  - [ ]* 7.2 Write property test P4 — speed estimation accuracy
+  - [x] 7.2 Write property test P4 — speed estimation accuracy
     - File: `tests/golden/p4-speed-accuracy.test.ts`
     - **Property 4: Speed estimation accuracy** — harmonic series with fundamental attenuated up to 30 dB, nominal ±10% of truth; `estimateSpeed` returns `'high'` and within ±0.5% of truth
     - **Validates: Requirements 3.9**
@@ -90,26 +90,26 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - _Requirements: 3.12_
 
 - [x] 10. Implement shaft order features and quality gates
-  - [ ] 10.1 Implement `src/dsp/orders.ts`
+  - [x] 10.1 Implement `src/dsp/orders.ts`
     - `shaftOrderFeatures(raw, fr)`: orders k = [0.5,1,1.5,2,2.5,3,4,5,6,7,8,9,10]; `levelDb = 20·log10(max raw.S in k·fr ± max(0.01·k·fr, 1.5·df))` on unmasked raw; `promDb = prom(raw.f, raw.S, k·fr)`; return `OrderFeature[]`
     - _Requirements: 3.13_
 
-  - [ ] 10.2 Implement `src/dsp/quality.ts`
+  - [x] 10.2 Implement `src/dsp/quality.ts`
     - `qualityGates(x, fs)`: `durationS = x.length/fs`; `clipped = (count |x[i]|≥0.999)/x.length > 0.001`; `rmsDbfs = 20·log10(sqrt(mean(x²)))`; return struct unconditionally; never throw
     - _Requirements: 3.14_
 
-- [ ] 11. Implement full analysis pipeline and DSP index
-  - [ ] 11.1 Implement `src/dsp/analyze.ts`
+- [x] 11. Implement full analysis pipeline and DSP index
+  - [x] 11.1 Implement `src/dsp/analyze.ts`
     - `analyze(x, fs, profile)`: subtract mean → `qualityGates` → `welch` → `envelopeSpectrum` → `estimateSpeed` → `bearingKinematics` (if bearing present) → `shaftOrderFeatures` → `cfarThreshold` → `searchScore(BPFO)` + `searchScore(BPFI)` → assemble and return `Analysis`
     - _Requirements: 3.15_
 
-  - [ ] 11.2 Author `src/dsp/index.ts` re-exporting all public functions from the dsp modules
+  - [x] 11.2 Author `src/dsp/index.ts` re-exporting all public functions from the dsp modules
     - _Requirements: 3.1 – 3.15_
 
-- [ ] 12. Checkpoint — verify DSP layer
+- [x] 12. Checkpoint — verify DSP layer
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Create empty detector registry
+- [x] 13. Create empty detector registry
   - Author `src/detectors/registry.ts`: export `RegistryEntry` interface (`{ detector, ghost, profile }`) and an empty `registry: RegistryEntry[]` array; import types from `../types`
   - _Requirements: 3.16_
 
