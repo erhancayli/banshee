@@ -59,8 +59,8 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - `searchScore(f, S, fp)`: `f* = NaN-aware argmax in [0.97·fp, 1.03·fp]`; `score = (prom(f*) + max(prom(2f*), prom(3f*))) / 2`; return `{ score, fStar }`
     - _Requirements: 3.7, 3.8_
 
-- [ ] 7. Implement speed estimation
-  - [ ] 7.1 Implement `src/dsp/speed.ts`
+- [x] 7. Implement speed estimation
+  - [x] 7.1 Implement `src/dsp/speed.ts`
     - `estimateSpeed(raw, nominalHz, lineHz)`: internal hum masking — NaN bins within `±1.5·df` of `m·2·lineHz` for m=1,2,… while ≤2000 Hz; coarse grid over `[0.88, 1.13]·nominalHz` step `df/4`, score = `Σ_{k=1..5} max(prom_masked(k·g)−6, 0)`; if best score < 10 → return `{ speedHz: nominalHz, confidence: 'low' }`; parabolic refinement: for k=1..5 find non-NaN local maximum, check concavity (`den = a−2b+c < 0`), clamp `δ ∈ [−0.5, 0.5]`, require prom ≥ 10 dB; prominence-weighted mean → `confidence: 'high'`; if no harmonic qualifies → return coarse with `'low'`
     - _Requirements: 3.9_
 
@@ -74,8 +74,8 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - **Property 9: Mains-hum honesty** — `makeHealthy` with `fundamentalAttenuationDb:25`; rpm ∈ {980,1000,1350,1450,1480,1500,2900,2950,2970} ±1%; snrDb ∈ [−5,10]; nominal ±10%; `'high'` → within ±0.5%, `'low'` → within ±3%
     - **Validates: Requirements 3.9 (hum masking), 6.1 (P9)**
 
-- [ ] 8. Implement bearing kinematics
-  - [ ] 8.1 Implement `src/dsp/kinematics.ts`
+- [x] 8. Implement bearing kinematics
+  - [x] 8.1 Implement `src/dsp/kinematics.ts`
     - `bearingKinematics(profile, fr)`: `c = (dMm/DMm)·cos(phiDeg·π/180)`; `BPFO = n/2·fr·(1−c)`, `BPFI = n/2·fr·(1+c)`, `BSF = DMm/(2·dMm)·fr·(1−c²)`, `FTF = fr/2·(1−c)`; return `{ BPFO, BPFI, BSF, FTF }`
     - _Requirements: 3.10, 3.11_
 
@@ -84,12 +84,12 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - **Property 3: Bearing kinematic identities** — random bearing geometry and `fr`; `BPFO+BPFI = n·fr` and `FTF = BPFO/n` within 1e-12
     - **Validates: Requirements 3.11**
 
-- [ ] 9. Implement CFAR threshold
-  - [ ] 9.1 Implement `src/dsp/cfar.ts`
+- [x] 9. Implement CFAR threshold
+  - [x] 9.1 Implement `src/dsp/cfar.ts`
     - `cfarThreshold(env, fr, bpfo, bpfi)`: `known` = `{k·fr, k·bpfo, k·bpfi : k=1..10}`; 480 evenly spaced candidates in `[0.5·min(bpfo,bpfi), 1.6·max(bpfo,bpfi)]`; keep `g` only if `|g−kf| > 0.06·kf` AND `|2g−kf| > 0.06·kf` for all `kf` in known; `threshold = max(6, 99th-percentile of searchScore scores)`; return 6 if no candidates remain
     - _Requirements: 3.12_
 
-- [ ] 10. Implement shaft order features and quality gates
+- [x] 10. Implement shaft order features and quality gates
   - [ ] 10.1 Implement `src/dsp/orders.ts`
     - `shaftOrderFeatures(raw, fr)`: orders k = [0.5,1,1.5,2,2.5,3,4,5,6,7,8,9,10]; `levelDb = 20·log10(max raw.S in k·fr ± max(0.01·k·fr, 1.5·df))` on unmasked raw; `promDb = prom(raw.f, raw.S, k·fr)`; return `OrderFeature[]`
     - _Requirements: 3.13_

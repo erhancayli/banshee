@@ -129,6 +129,85 @@
         "chatSessionId": "sess_2b09c6ef-9e24-4880-8a0c-ab230eec0ec1",
         "timestamp": 1796143703010
       }
+    ],
+    "7.1 Implement `src/dsp/speed.ts`": [
+      {
+        "executionId": "972d6abc-40a2-4d6b-bc71-4855f9a47303",
+        "chatSessionId": "sess_503addcb-9cec-4f99-b361-d1c5589536c7",
+        "timestamp": 1796143925664
+      },
+      {
+        "executionId": "972d6abc-40a2-4d6b-bc71-4855f9a47303",
+        "chatSessionId": "sess_503addcb-9cec-4f99-b361-d1c5589536c7",
+        "timestamp": 1796144002406
+      }
+    ],
+    "7. Implement speed estimation": [
+      {
+        "executionId": "972d6abc-40a2-4d6b-bc71-4855f9a47303",
+        "chatSessionId": "sess_503addcb-9cec-4f99-b361-d1c5589536c7",
+        "timestamp": 1796144002529
+      }
+    ],
+    "8. Implement bearing kinematics": [
+      {
+        "executionId": "4f47e993-bd9c-4d8c-bccf-1937ee9e9144",
+        "chatSessionId": "sess_19707779-1974-43cd-a02a-da54a2e87cfb",
+        "timestamp": 1796144103573
+      },
+      {
+        "executionId": "4f47e993-bd9c-4d8c-bccf-1937ee9e9144",
+        "chatSessionId": "sess_19707779-1974-43cd-a02a-da54a2e87cfb",
+        "timestamp": 1796144165688
+      }
+    ],
+    "8.1 Implement `src/dsp/kinematics.ts`": [
+      {
+        "executionId": "4f47e993-bd9c-4d8c-bccf-1937ee9e9144",
+        "chatSessionId": "sess_19707779-1974-43cd-a02a-da54a2e87cfb",
+        "timestamp": 1796144106075
+      },
+      {
+        "executionId": "4f47e993-bd9c-4d8c-bccf-1937ee9e9144",
+        "chatSessionId": "sess_19707779-1974-43cd-a02a-da54a2e87cfb",
+        "timestamp": 1796144165542
+      }
+    ],
+    "9. Implement CFAR threshold": [
+      {
+        "executionId": "f530c872-7501-4ffe-bae9-6ec2df98d596",
+        "chatSessionId": "sess_1bc159ef-86a0-460e-89f3-469f1071fe85",
+        "timestamp": 1796144320770
+      },
+      {
+        "executionId": "f530c872-7501-4ffe-bae9-6ec2df98d596",
+        "chatSessionId": "sess_1bc159ef-86a0-460e-89f3-469f1071fe85",
+        "timestamp": 1796144377046
+      }
+    ],
+    "9.1 Implement `src/dsp/cfar.ts`": [
+      {
+        "executionId": "f530c872-7501-4ffe-bae9-6ec2df98d596",
+        "chatSessionId": "sess_1bc159ef-86a0-460e-89f3-469f1071fe85",
+        "timestamp": 1796144323258
+      },
+      {
+        "executionId": "f530c872-7501-4ffe-bae9-6ec2df98d596",
+        "chatSessionId": "sess_1bc159ef-86a0-460e-89f3-469f1071fe85",
+        "timestamp": 1796144376891
+      }
+    ],
+    "10. Implement shaft order features and quality gates": [
+      {
+        "executionId": "8890fc23-2d93-4b48-bf48-cd8ee2c9b2f6",
+        "chatSessionId": "sess_ea3c078b-a62e-4847-bb47-fd01cae7af4d",
+        "timestamp": 1796144482110
+      },
+      {
+        "executionId": "8890fc23-2d93-4b48-bf48-cd8ee2c9b2f6",
+        "chatSessionId": "sess_ea3c078b-a62e-4847-bb47-fd01cae7af4d",
+        "timestamp": 1796144544779
+      }
     ]
   }
 }
