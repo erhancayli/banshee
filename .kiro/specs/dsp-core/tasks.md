@@ -168,28 +168,28 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - At fs=48000: `nper=65536`; `df` within 0.001 Hz of 0.7324 Hz; `nextPow2(48000)===65536`
     - _Requirements: 6.4_
 
-- [ ] 18. Write golden property tests
-  - [ ] 18.1 Write `tests/golden/p5-bearing-detection.test.ts`
+- [x] 18. Write golden property tests
+  - [x] 18.1 Write `tests/golden/p5-bearing-detection.test.ts`
     - **Property 5: Bearing fault detection** — `analyze()` on 6-second 48 kHz outer/inner race ghosts (6205, nominal ±3%); `features.bearing.scores.BPFO.score > threshold` AND ≥ BPFI score (outer); vice versa (inner)
     - **Validates: Requirements 3.6, 3.12, 6.1 (P5)**
 
-  - [ ] 18.2 Write `tests/golden/p6-false-alarms.test.ts`
+  - [x] 18.2 Write `tests/golden/p6-false-alarms.test.ts`
     - **Property 6: No false alarms** — 50 seeds × 3 SNR levels; `analyze()` on 6-second healthy ghosts; total bearing threshold crossings from `features.bearing` ≤ 1
     - **Validates: Requirements 3.12, 6.1 (P6)**
 
-  - [ ] 18.3 Write `tests/golden/p7-registry-coverage.test.ts`
+  - [x] 18.3 Write `tests/golden/p7-registry-coverage.test.ts`
     - **Property 7: Registry detector coverage** — for each registry entry: baseline from `analyze(makeHealthy(…seed+1000)).features`; detect on faulty analysis → non-null Finding with correct faultId; detect on healthy → null; passes trivially when registry is empty
     - **Validates: Requirements 3.16, 6.1 (P7)**
 
-  - [ ] 18.4 Write `tests/golden/p8-placement-robustness.test.ts`
+  - [x] 18.4 Write `tests/golden/p8-placement-robustness.test.ts`
     - **Property 8: Placement robustness** — for each shaft-family registry entry: healthy ghost with ±6 dB gain change and different seed → `detect` returns null; passes trivially when registry is empty
     - **Validates: Requirements 6.1 (P8)**
 
-  - [ ] 18.5 Write `tests/golden/p10-ghost-determinism.test.ts`
+  - [x] 18.5 Write `tests/golden/p10-ghost-determinism.test.ts`
     - **Property 10: Ghost simulator determinism** — for each ghost function, same seed + same arguments → byte-identical `Float32Array`
     - **Validates: Requirements 4.8**
 
-- [ ] 19. Final checkpoint — run full check
+- [x] 19. Final checkpoint — run full check
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

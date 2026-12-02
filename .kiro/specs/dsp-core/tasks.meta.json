@@ -496,6 +496,95 @@
         "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
         "timestamp": 1796246285840
       }
+    ],
+    "18.1 Write `tests/golden/p5-bearing-detection.test.ts`": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246443926
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246915348
+      }
+    ],
+    "18.2 Write `tests/golden/p6-false-alarms.test.ts`": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246445013
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246915492
+      },
+      {
+        "executionId": "624fd3e8-845d-40d8-bf76-745981bb6568",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796248441015
+      },
+      {
+        "executionId": "624fd3e8-845d-40d8-bf76-745981bb6568",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796248571522
+      }
+    ],
+    "18.3 Write `tests/golden/p7-registry-coverage.test.ts`": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246445231
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246915691
+      }
+    ],
+    "18.4 Write `tests/golden/p8-placement-robustness.test.ts`": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246446031
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246916931
+      }
+    ],
+    "18.5 Write `tests/golden/p10-ghost-determinism.test.ts`": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246446490
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246917052
+      }
+    ],
+    "18. Write golden property tests": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246917192
+      }
+    ],
+    "19. Final checkpoint — run full check": [
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796247168018
+      },
+      {
+        "executionId": "9070b714-d4aa-4c81-9120-1ee2a567b637",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796247808384
+      }
     ]
   }
 }
