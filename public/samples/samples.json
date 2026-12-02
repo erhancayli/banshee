@@ -1,0 +1,135 @@
+[
+  {
+    "file": "fan-healthy.wav",
+    "title": "Laptop-cooler fan, healthy — real iPhone recording",
+    "machineProfile": {
+      "id": "laptop-cooler",
+      "name": "Laptop cooler fan (real)",
+      "type": "fan",
+      "rpmNominal": 1430,
+      "lineHz": 50
+    },
+    "isBaseline": true,
+    "baseline": null,
+    "simulated": false
+  },
+  {
+    "file": "fan-paper-flag.wav",
+    "title": "Same fan with a paper flag on one blade — real iPhone recording",
+    "machineProfile": {
+      "id": "laptop-cooler",
+      "name": "Laptop cooler fan (real)",
+      "type": "fan",
+      "rpmNominal": 1430,
+      "lineHz": 50
+    },
+    "isBaseline": false,
+    "baseline": "fan-healthy.wav",
+    "simulated": false
+  },
+  {
+    "file": "outer-race.wav",
+    "title": "Outer race defect, 6205 at 1450 rpm — SIMULATED",
+    "machineProfile": {
+      "id": "ghost-motor",
+      "name": "Ghost motor (simulated)",
+      "type": "motor",
+      "rpmNominal": 1450,
+      "lineHz": 50,
+      "bearing": {
+        "n": 9,
+        "dMm": 7.94,
+        "DMm": 39.04,
+        "phiDeg": 0,
+        "label": "6205 (CWRU test-rig geometry)"
+      }
+    },
+    "isBaseline": false,
+    "baseline": null,
+    "simulated": true
+  },
+  {
+    "file": "inner-race.wav",
+    "title": "Inner race defect, 6205 at 1450 rpm — SIMULATED",
+    "machineProfile": {
+      "id": "ghost-motor",
+      "name": "Ghost motor (simulated)",
+      "type": "motor",
+      "rpmNominal": 1450,
+      "lineHz": 50,
+      "bearing": {
+        "n": 9,
+        "dMm": 7.94,
+        "DMm": 39.04,
+        "phiDeg": 0,
+        "label": "6205 (CWRU test-rig geometry)"
+      }
+    },
+    "isBaseline": false,
+    "baseline": null,
+    "simulated": true
+  },
+  {
+    "file": "healthy-baseline.wav",
+    "title": "Healthy motor (baseline) — SIMULATED",
+    "machineProfile": {
+      "id": "ghost-motor",
+      "name": "Ghost motor (simulated)",
+      "type": "motor",
+      "rpmNominal": 1450,
+      "lineHz": 50,
+      "bearing": {
+        "n": 9,
+        "dMm": 7.94,
+        "DMm": 39.04,
+        "phiDeg": 0,
+        "label": "6205 (CWRU test-rig geometry)"
+      }
+    },
+    "isBaseline": true,
+    "baseline": null,
+    "simulated": true
+  },
+  {
+    "file": "imbalanced.wav",
+    "title": "Imbalanced motor — SIMULATED",
+    "machineProfile": {
+      "id": "ghost-motor",
+      "name": "Ghost motor (simulated)",
+      "type": "motor",
+      "rpmNominal": 1450,
+      "lineHz": 50,
+      "bearing": {
+        "n": 9,
+        "dMm": 7.94,
+        "DMm": 39.04,
+        "phiDeg": 0,
+        "label": "6205 (CWRU test-rig geometry)"
+      }
+    },
+    "isBaseline": false,
+    "baseline": "healthy-baseline.wav",
+    "simulated": true
+  },
+  {
+    "file": "misaligned.wav",
+    "title": "Misaligned motor — SIMULATED",
+    "machineProfile": {
+      "id": "ghost-motor",
+      "name": "Ghost motor (simulated)",
+      "type": "motor",
+      "rpmNominal": 1450,
+      "lineHz": 50,
+      "bearing": {
+        "n": 9,
+        "dMm": 7.94,
+        "DMm": 39.04,
+        "phiDeg": 0,
+        "label": "6205 (CWRU test-rig geometry)"
+      }
+    },
+    "isBaseline": false,
+    "baseline": "healthy-baseline.wav",
+    "simulated": true
+  }
+]

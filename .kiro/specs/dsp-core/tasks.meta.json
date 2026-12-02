@@ -338,6 +338,77 @@
         "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
         "timestamp": 1796244752012
       }
+    ],
+    "16. Implement demo sample generator script": [
+      {
+        "executionId": "b8a850ab-f56c-4093-a2d9-63d48b80328d",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796244861367
+      },
+      {
+        "executionId": "b8a850ab-f56c-4093-a2d9-63d48b80328d",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796244938941
+      },
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245184608
+      },
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245298038
+      }
+    ],
+    "14.1 Implement `src/ghosts/prng.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245153951
+      }
+    ],
+    "14.2 Implement `src/ghosts/healthy.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245154109
+      }
+    ],
+    "15.1 Implement `src/ghosts/imbalance.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245154262
+      }
+    ],
+    "15.2 Implement `src/ghosts/misalignment.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245154488
+      }
+    ],
+    "15.3 Implement `src/ghosts/looseness.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245154927
+      }
+    ],
+    "15.4 Implement `src/ghosts/bearing.ts`": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245155922
+      }
+    ],
+    "15.5 Author `src/ghosts/index.ts` re-exporting all ghost functions": [
+      {
+        "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245156253
+      }
     ]
   }
 }

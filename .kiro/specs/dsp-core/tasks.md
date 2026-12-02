@@ -114,36 +114,36 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
   - _Requirements: 3.16_
 
 - [x] 14. Implement ghost simulator — PRNG and healthy signal
-  - [ ] 14.1 Implement `src/ghosts/prng.ts`
+  - [x] 14.1 Implement `src/ghosts/prng.ts`
     - `mulberry32(seed)`: xorshift closure; same seed → same sequence; return float in [0,1)
     - `gaussian(prng)`: Box-Muller transform; return standard-normal sample
     - _Requirements: 4.1, 4.2_
 
-  - [ ] 14.2 Implement `src/ghosts/healthy.ts`
+  - [x] 14.2 Implement `src/ghosts/healthy.ts`
     - `makeHealthy(profile, fs, durationS, seed, options?)`: draw φ1,φ2 from `mulberry32(seed)`; `att1 = 10^(−fundamentalAttenuationDb/20)`; signal = `att1·0.05·sin(2π·fr·t+φ1) + 0.03·sin(2π·2·fr·t+φ2) + 0.04·sin(2π·2·lineHz·t)`; if `snrDb < Infinity` add Gaussian noise with `σ = sqrt(0.0105/10^(snrDb/10))`; scale by `10^(gainDb/20)`; return `Float32Array`
     - _Requirements: 4.3_
 
 - [x] 15. Implement fault ghost functions
-  - [ ] 15.1 Implement `src/ghosts/imbalance.ts`
+  - [x] 15.1 Implement `src/ghosts/imbalance.ts`
     - `makeImbalance(profile, fs, durationS, seed, A, options?)`: same PRNG seed as `makeHealthy`; add `A·sin(2π·fr·t+φ1)` to 1× in phase; forward `gainDb`, `snrDb` to noise
     - _Requirements: 4.4_
 
-  - [ ] 15.2 Implement `src/ghosts/misalignment.ts`
+  - [x] 15.2 Implement `src/ghosts/misalignment.ts`
     - `makeMisalignment(profile, fs, durationS, seed, A, options?)`: add `A·sin(2π·2·fr·t+φ2)` to 2× in phase
     - _Requirements: 4.5_
 
-  - [ ] 15.3 Implement `src/ghosts/looseness.ts`
+  - [x] 15.3 Implement `src/ghosts/looseness.ts`
     - `makeLooseness(profile, fs, durationS, seed, options?)`: draw amplitudes for 1×,2×,orders 3–10 from U(0.02,0.08) and random phases from `mulberry32(seed)`; add `0.04·sin(2π·0.5·fr·t)`
     - _Requirements: 4.6_
 
-  - [ ] 15.4 Implement `src/ghosts/bearing.ts`
+  - [x] 15.4 Implement `src/ghosts/bearing.ts`
     - `makeBearingFault(profile, fs, durationS, seed, faultType, fRes, snrDb, options?)`: background = `makeHealthy(gainDb:0, snrDb:Infinity, fundamentalAttenuationDb)`; impact train with 1% slip jitter using `mulberry32(seed+1)`; ring = `exp(−ζ·2π·fRes·t)·sin(2π·fRes·t)`, ζ=0.05, 10 ms; BPFI amplitude modulation `0.6+0.4·cos(2π·fr·t_i)`; `P_ref = mean(impacts²)` or 0.0105; add impacts + noise; apply gain
     - _Requirements: 4.7_
 
-  - [ ] 15.5 Author `src/ghosts/index.ts` re-exporting all ghost functions
+  - [x] 15.5 Author `src/ghosts/index.ts` re-exporting all ghost functions
     - _Requirements: 4.1 – 4.8_
 
-- [ ] 16. Implement demo sample generator script
+- [x] 16. Implement demo sample generator script
   - Author `scripts/make-samples.ts`: import ghost functions and `node:fs`; define PRESET_6205 and MOTOR_PROFILE; `mkdirSync('public/samples', { recursive: true })`; generate and write `outer-race.wav`, `inner-race.wav`, `healthy-baseline.wav`, `imbalanced.wav`, `misaligned.wav` as 48 kHz mono 16-bit PCM WAV (44-byte RIFF header + Int16 LE data); write `samples.json` with `file`, `title`, `machineProfile`, `isBaseline`, `simulated:true`, `baseline` fields; `imbalanced.wav` and `misaligned.wav` set `baseline:'healthy-baseline.wav'`; others set `baseline:null`
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
