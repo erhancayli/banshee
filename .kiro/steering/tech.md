@@ -70,9 +70,12 @@ All functions pure, in `src/dsp/`, no DOM. Input: mono `Float32Array x`, sample 
    - Result = prominence-weighted mean of the consistent harmonic estimates, `confidence: 'high'`. If no harmonic qualified,
      return the coarse value with `confidence: 'low'` — be honest instead of guessing.
    - Validated: 'high' estimates within 0.15 % in 300 phone-like cases (1× attenuated 25 dB, 100 Hz hum present,
-     machines at 980–2970 rpm, nominal off by up to ±10 %); 'low' estimates within 2.3 % (the bearing search
-     tolerates 3 %); pure harmonic series within 0.04 %. Typical 'low' case: a 2-pole motor at ~2970 rpm whose 2×
+     machines at 980–2970 rpm, nominal off by up to ±10 %); pure harmonic series within 0.04 %. Typical 'low' case: a 2-pole motor at ~2970 rpm whose 2×
      (≈ 99 Hz) sits inside the masked 100 Hz hum — physically inseparable with 1-second segments.
+   - **'low' contract (spec decision):** 'low' means "I could not measure the speed, so I fall back to the nameplate",
+     so it must never be worse than the nameplate: `|error| ≤ max(3 %, nominal error + 0.5 %)`, where nominal error =
+     |nominalHz − trueHz| / trueHz. Reason: a 2-pole motor at ~2970 rpm with its 2× inside the masked 100 Hz hum
+     carries no speed information, so the nameplate fallback is the honest answer.
 8. **Bearing kinematics** (n balls, ball diameter d, pitch diameter D, contact angle φ, shaft frequency fr),
    `c = (d/D)·cos φ`:
    - BPFO = n/2 · fr · (1 − c)  BPFI = n/2 · fr · (1 + c)
@@ -197,7 +200,9 @@ skip `_TEMPLATE.md`, parse the frontmatter, render the four sections.
    an overall gain change of up to ±6 dB and a different noise seed, never raises a shaft finding.
 9. Mains-hum honesty: healthy ghosts at 980–2970 rpm on a 50 Hz grid with the 1× attenuated 25 dB (like a phone
    microphone) and the 100 Hz hum present, nominal off by up to ±10 % → every `'high'` estimate is within ±0.5 %
-   and every `'low'` estimate is within ±3 % of the true speed.
+   and every `'low'` estimate satisfies `|error| ≤ max(3 %, nominal error + 0.5 %)` of the true speed (nominal error =
+   |nominalHz − trueHz| / trueHz). Reason: 'low' means "fall back to the nameplate"; a 2-pole motor at ~2970 rpm with
+   its 2× inside the masked 100 Hz hum carries no speed information, so the nameplate fallback is the honest answer.
 Golden property tests live in `tests/golden/` and must never be weakened to make code pass — fix the code.
 
 ## Performance

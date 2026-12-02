@@ -3,6 +3,14 @@
     "7.2 Write property test P4 — speed estimation accuracy": {
       "status": "passed",
       "lastRunTimestamp": 1796145038550
+    },
+    "8.2 Write property test P3 — bearing kinematic identities": {
+      "status": "passed",
+      "lastRunTimestamp": 1796245456994
+    },
+    "7.3 Write property test P9 — mains-hum honesty": {
+      "status": "passed",
+      "lastRunTimestamp": 1796246274726
     }
   },
   "executionHistory": {
@@ -408,6 +416,85 @@
         "executionId": "ad546385-c711-4ddf-b45b-3422f49edebb",
         "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
         "timestamp": 1796245156253
+      }
+    ],
+    "17.1 Write `tests/unit/bearing-kinematics.test.ts`": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245380938
+      },
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245465807
+      }
+    ],
+    "17.2 Write `tests/unit/fft-amplitude.test.ts`": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245381111
+      },
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245466934
+      }
+    ],
+    "17.3 Write `tests/unit/quality-gates.test.ts`": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245381248
+      },
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245467833
+      }
+    ],
+    "17.4 Write `tests/unit/welch-segment.test.ts`": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245381622
+      },
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245468020
+      }
+    ],
+    "8.2 Write property test P3 — bearing kinematic identities": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245381949
+      },
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245469197
+      }
+    ],
+    "17. Write unit tests": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245468162
+      }
+    ],
+    "7.3 Write property test P9 — mains-hum honesty": [
+      {
+        "executionId": "ecbc3f4b-425e-4007-818a-77f74add59bd",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796245479135
+      },
+      {
+        "executionId": "86ffd68d-4c12-4d1d-81cc-aa28b4dcc836",
+        "chatSessionId": "sess_d7031c0e-b421-4119-8629-2540de32881e",
+        "timestamp": 1796246285840
       }
     ]
   }

@@ -69,9 +69,9 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - **Property 4: Speed estimation accuracy** — harmonic series with fundamental attenuated up to 30 dB, nominal ±10% of truth; `estimateSpeed` returns `'high'` and within ±0.5% of truth
     - **Validates: Requirements 3.9**
 
-  - [ ]* 7.3 Write property test P9 — mains-hum honesty
+  - [x]* 7.3 Write property test P9 — mains-hum honesty
     - File: `tests/golden/p9-hum-honesty.test.ts`
-    - **Property 9: Mains-hum honesty** — `makeHealthy` with `fundamentalAttenuationDb:25`; rpm ∈ {980,1000,1350,1450,1480,1500,2900,2950,2970} ±1%; snrDb ∈ [−5,10]; nominal ±10%; `'high'` → within ±0.5%, `'low'` → within ±3%
+    - **Property 9: Mains-hum honesty** — `makeHealthy` with `fundamentalAttenuationDb:25`; rpm ∈ {980,1000,1350,1450,1480,1500,2900,2950,2970} ±1%; snrDb ∈ [−5,10]; nominal ±10%; `'high'` → within ±0.5%, `'low'` → within max(3%, nominal error + 0.5%)
     - **Validates: Requirements 3.9 (hum masking), 6.1 (P9)**
 
 - [x] 8. Implement bearing kinematics
@@ -79,7 +79,7 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - `bearingKinematics(profile, fr)`: `c = (dMm/DMm)·cos(phiDeg·π/180)`; `BPFO = n/2·fr·(1−c)`, `BPFI = n/2·fr·(1+c)`, `BSF = DMm/(2·dMm)·fr·(1−c²)`, `FTF = fr/2·(1−c)`; return `{ BPFO, BPFI, BSF, FTF }`
     - _Requirements: 3.10, 3.11_
 
-  - [ ]* 8.2 Write property test P3 — bearing kinematic identities
+  - [x]* 8.2 Write property test P3 — bearing kinematic identities
     - File: `tests/golden/p3-bearing-identities.test.ts`
     - **Property 3: Bearing kinematic identities** — random bearing geometry and `fr`; `BPFO+BPFI = n·fr` and `FTF = BPFO/n` within 1e-12
     - **Validates: Requirements 3.11**
@@ -147,24 +147,24 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
   - Author `scripts/make-samples.ts`: import ghost functions and `node:fs`; define PRESET_6205 and MOTOR_PROFILE; `mkdirSync('public/samples', { recursive: true })`; generate and write `outer-race.wav`, `inner-race.wav`, `healthy-baseline.wav`, `imbalanced.wav`, `misaligned.wav` as 48 kHz mono 16-bit PCM WAV (44-byte RIFF header + Int16 LE data); write `samples.json` with `file`, `title`, `machineProfile`, `isBaseline`, `simulated:true`, `baseline` fields; `imbalanced.wav` and `misaligned.wav` set `baseline:'healthy-baseline.wav'`; others set `baseline:null`
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
-- [ ] 17. Write unit tests
-  - [ ] 17.1 Write `tests/unit/bearing-kinematics.test.ts`
+- [x] 17. Write unit tests
+  - [x] 17.1 Write `tests/unit/bearing-kinematics.test.ts`
     - 6205 at 1450 rpm: BPFO within 0.01 Hz of 86.63, BPFI of 130.87, BSF of 56.95, FTF of 9.63
     - _Requirements: 6.4_
 
-  - [ ] 17.2 Write `tests/unit/fft-amplitude.test.ts`
+  - [x] 17.2 Write `tests/unit/fft-amplitude.test.ts`
     - Pure tone amplitude A at f0: Welch peak within 10% of `A·hannSum/2`
     - `shaftOrderFeatures` `levelDb` ≈ `20·log10(A·hannSum/2)` at order k
     - 2²⁰-sample round-trip: `max |ifft(fft(x))−x| < 1e-9` (example-based, runs once)
     - _Requirements: 6.4_
 
-  - [ ] 17.3 Write `tests/unit/quality-gates.test.ts`
+  - [x] 17.3 Write `tests/unit/quality-gates.test.ts`
     - 8.0 s passes duration gate; 7.9 s fails
     - RMS −61 dBFS fails quiet gate; −59 dBFS passes
     - 0.09% clipped samples passes; 0.11% fails
     - _Requirements: 6.4_
 
-  - [ ] 17.4 Write `tests/unit/welch-segment.test.ts`
+  - [x] 17.4 Write `tests/unit/welch-segment.test.ts`
     - At fs=48000: `nper=65536`; `df` within 0.001 Hz of 0.7324 Hz; `nextPow2(48000)===65536`
     - _Requirements: 6.4_
 

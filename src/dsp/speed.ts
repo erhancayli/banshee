@@ -14,6 +14,32 @@ import type { Spectrum, LineHz } from '../types';
 import { prom } from './prominence';
 
 /**
+ * Prominence at f0, but only if the strongest non-missing bin in the peak
+ * window is a true local maximum (both neighbours present and not larger).
+ * Otherwise the window is just catching the slope of a peak outside it → −99.
+ */
+function localMaxProm(f: Float64Array, S: Float64Array, f0: number, df: number): number {
+  const h = Math.max(0.01 * f0, 1.5 * df);
+  const N = f.length;
+  const lo = Math.max(0, Math.ceil((f0 - h - f[0]) / df));
+  const hi = Math.min(N - 1, Math.floor((f0 + h - f[0]) / df));
+  let j = -1;
+  let v = -Infinity;
+  for (let i = lo; i <= hi; i++) {
+    const s = S[i];
+    if (!isNaN(s) && s > v) {
+      v = s;
+      j = i;
+    }
+  }
+  if (j <= 0 || j >= N - 1) return -99;
+  const a = S[j - 1];
+  const c = S[j + 1];
+  if (isNaN(a) || isNaN(c) || v < a || v < c) return -99;
+  return prom(f, S, f0);
+}
+
+/**
  * Estimate the shaft rotation frequency from a Welch amplitude spectrum.
  *
  * @param raw       Welch spectrum (f, S, df) — NOT modified.
@@ -59,7 +85,7 @@ export function estimateSpeed(
   for (let g = gLo; g <= gHi + gStep * 0.5; g += gStep) {
     let score = 0;
     for (let k = 1; k <= 5; k++) {
-      score += Math.max(prom(f, masked, k * g) - 6, 0);
+      score += Math.max(localMaxProm(f, masked, k * g, df) - 6, 0);
     }
     if (score > bestScore) {
       bestScore = score;
@@ -131,9 +157,17 @@ export function estimateSpeed(
   // Step 4 — Result
   // -------------------------------------------------------------------------
   if (qualified.length > 0) {
+    // Consistency: anchor on the most prominent harmonic, drop estimates
+    // more than 0.4 % away from it.
+    let anchor = qualified[0];
+    for (const q of qualified) if (q.weight > anchor.weight) anchor = q;
+    const consistent = qualified.filter(
+      (q) => Math.abs(q.est - anchor.est) <= 0.004 * anchor.est,
+    );
+
     let sumW = 0;
     let sumWE = 0;
-    for (const { est, weight } of qualified) {
+    for (const { est, weight } of consistent) {
       sumW += weight;
       sumWE += weight * est;
     }

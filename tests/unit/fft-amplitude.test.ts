@@ -4,6 +4,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { nextPow2, fft, ifft, ifftComplex } from '../../src/dsp/fft';
+import { welch } from '../../src/dsp/welch';
+import { shaftOrderFeatures } from '../../src/dsp/orders';
 
 // ---------------------------------------------------------------------------
 // nextPow2
@@ -132,4 +134,52 @@ describe('ifftComplex', () => {
     for (let i = 0; i < outIm.length; i++) maxIm = Math.max(maxIm, Math.abs(outIm[i]));
     expect(maxIm).toBeLessThan(1e-12);
   });
+});
+
+// ---------------------------------------------------------------------------
+// Welch amplitude calibration (Requirements 6.4)
+// ---------------------------------------------------------------------------
+describe('welch amplitude calibration', () => {
+  // fs = 8192 -> nper = 8192, df = 1 Hz, so f0 = 1000 Hz sits exactly on a bin.
+  const fs = 8192;
+  const nper = nextPow2(Math.round(fs));
+  const A = 0.37;
+  const f0 = 1000;
+
+  // Same (symmetric) Hann window as src/dsp/welch.ts
+  let hannSum = 0;
+  for (let n = 0; n < nper; n++) hannSum += 0.5 * (1 - Math.cos((2 * Math.PI * n) / (nper - 1)));
+  const expected = (A * hannSum) / 2;
+
+  const x = makeTone(3 * fs, f0, fs, A);
+  const spec = welch(x, fs);
+
+  it('Welch peak is within 10% of A * hannSum / 2', () => {
+    let peak = 0;
+    for (let i = 0; i < spec.S.length; i++) peak = Math.max(peak, spec.S[i]);
+    expect(Math.abs(peak - expected) / expected).toBeLessThan(0.1);
+  });
+
+  it('shaftOrderFeatures levelDb matches 20*log10(A * hannSum / 2) within 1 dB', () => {
+    const fr = 250; // order k = 4 lands on 1000 Hz
+    const feats = shaftOrderFeatures(spec, fr);
+    const o = feats.find((e) => e.k === 4)!;
+    expect(Math.abs(o.levelDb - 20 * Math.log10(expected))).toBeLessThan(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Large round trip
+// ---------------------------------------------------------------------------
+describe('fft/ifft 2^20 round trip', () => {
+  it('max |ifft(fft(x)) - x| < 1e-9', () => {
+    const N = 1 << 20;
+    const x = new Float64Array(N);
+    for (let i = 0; i < N; i++) {
+      x[i] = Math.sin(i * 0.013) + 0.5 * Math.cos(i * 0.31) + 0.25 * Math.sin(i * 1.7);
+    }
+    const { re, im } = fft(x);
+    const y = ifft(re, im);
+    expect(maxAbsErr(x, y.subarray(0, N))).toBeLessThan(1e-9);
+  }, 60000);
 });

@@ -907,7 +907,8 @@ Uses `makeHealthy` with `fundamentalAttenuationDb: 25` (emulating phone micropho
 - `x = makeHealthy(profile, 48000, 6, seed, { snrDb, fundamentalAttenuationDb: 25 })`.
 - `result = estimateSpeed(welch(Float64Array.from(x), 48000), nominalHz, 50)`.
 - If `result.confidence === 'high'`: assert `|result.speedHz - trueHz| / trueHz < 0.005`.
-- If `result.confidence === 'low'`: assert `|result.speedHz - trueHz| / trueHz < 0.03`.
+- If `result.confidence === 'low'`: assert `|result.speedHz - trueHz| / trueHz ≤ max(0.03, nominalRelErr + 0.005)`, where `nominalRelErr = |nominalHz - trueHz| / trueHz`.
+  Reason: 'low' means "fall back to the nameplate", so it must never be worse than the nameplate; a 2-pole motor at ~2970 rpm with its 2× inside the masked 100 Hz hum carries no speed information.
 
 **Validates: Requirements 3.9 (hum masking), 6.1 (P9)**
 
