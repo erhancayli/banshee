@@ -615,9 +615,11 @@ xorshift sequence and returns a float in [0, 1). Same seed → identical sequenc
 
 ```ts
 export function mulberry32(seed: number): () => number {
-  let t = seed >>> 0;
+  let state = seed >>> 0;              // Weyl counter: only ever advances (full 2^32 period)
   return () => {
-    t += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1);
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;                     // mix a temporary copy, never the state itself
+    t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
@@ -626,7 +628,7 @@ export function mulberry32(seed: number): () => number {
 
 **`gaussian(prng: () => number): number`**
 
-Box–Muller transform: `u1 = prng(), u2 = prng(); return sqrt(-2*ln(u1)) * cos(2π*u2)`.
+Box–Muller transform: `u1 = 1 − prng()` (in (0, 1], avoids ln 0), `u2 = prng(); return sqrt(-2*ln(u1)) * cos(2π*u2)`.
 
 ### src/ghosts/healthy.ts
 
@@ -871,9 +873,11 @@ Across 50 seeded healthy ghosts (seed = 0..49) at SNR ∈ {5, −5, −15} dB (1
 
 For each entry in the `registry` exported by `src/detectors/registry.ts`:
 
-1. **Baseline preparation:** `baseline = analyze(makeHealthy(entry.profile, 48000, 6, seed + 1000), 48000, entry.profile).features`
+1. **Baseline preparation:** `baseline = analyze(makeHealthy(entry.profile, 48000, 6, seed + 1000, { snrDb: 10 }), 48000, entry.profile).features`
 2. **Detection test:** `faulty_analysis = analyze(Float64Array.from(entry.ghost(seed, {})), 48000, entry.profile)` → `entry.detector.detect(faulty_analysis, entry.profile, baseline)` must return a non-null `Finding` whose `faultId === entry.detector.id`.
-3. **No false positive:** `healthy_analysis = analyze(Float64Array.from(makeHealthy(entry.profile, 48000, 6, seed + 2000)), 48000, entry.profile)` → `entry.detector.detect(healthy_analysis, entry.profile, baseline)` must return `null`.
+3. **No false positive:** `healthy_analysis = analyze(Float64Array.from(makeHealthy(entry.profile, 48000, 6, seed + 2000, { snrDb: 10 })), 48000, entry.profile)` → `entry.detector.detect(healthy_analysis, entry.profile, baseline)` must return `null`.
+
+Healthy recordings use SNR 10 dB: a noise-free synthetic signal has an envelope spectrum made of rounding noise, which no microphone produces.
 
 When the registry is empty this test passes trivially; it becomes meaningful as detectors are added by `/summon`.
 

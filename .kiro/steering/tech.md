@@ -56,13 +56,18 @@ All functions pure, in `src/dsp/`, no DOM. Input: mono `Float32Array x`, sample 
    - **Coarse:** grid-search `g` over `[0.88, 1.13]·nominalHz` (covers a nominal that is up to 10 % off in either
      direction) with step `df/4`, maximize `Σ_{k=1..5} max(prom(k·g) − 6, 0)`. The −6 dB offset stops noise-level
      bumps from adding up (without it, a machine with a single strong harmonic was sometimes estimated 4.6 % off).
+     A harmonic only counts if the strongest bin in its `prom` window is a true local maximum (otherwise the window
+     is just catching the slope of a peak outside it, and a wrong `g` borrows that peak's prominence — found by P9:
+     4 % error on a spectrum with only 1× and 2×).
      If the best sum < 10 → return the nominal speed, `confidence: 'low'`.
    - **Refine:** for each harmonic k = 1..5: `j` = max non-missing bin within `k·coarse ± max(0.01·k·coarse, 1.5·df)`.
      Use it only if `j` is a true local maximum (`S[j] ≥ S[j−1]` and `S[j] ≥ S[j+1]`, neighbours not missing),
      `prom ≥ 10 dB`, and the parabola is concave: `a,b,c = ln S[j−1], ln S[j], ln S[j+1]`, `den = a − 2b + c < 0`.
      `δ = clamp(0.5·(a − c)/den, −0.5, 0.5)`; harmonic estimate `(f[j] + δ·df)/k`.
      (Without the local-max/concavity/clamp guards the estimate exploded to 72 % error in some cases.)
-   - Result = prominence-weighted mean of the harmonic estimates, `confidence: 'high'`. If no harmonic qualified,
+   - Consistency: anchor on the most prominent qualified harmonic and drop estimates more than 0.4 % away from it
+     (a noise bump near `k·g` with prom ≥ 10 dB otherwise drags the mean — found by P9: −0.5 % at 980 rpm).
+   - Result = prominence-weighted mean of the consistent harmonic estimates, `confidence: 'high'`. If no harmonic qualified,
      return the coarse value with `confidence: 'low'` — be honest instead of guessing.
    - Validated: 'high' estimates within 0.15 % in 300 phone-like cases (1× attenuated 25 dB, 100 Hz hum present,
      machines at 980–2970 rpm, nominal off by up to ±10 %); 'low' estimates within 2.3 % (the bearing search

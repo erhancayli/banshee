@@ -33,6 +33,8 @@ The force grows with the square of speed, so imbalance hurts more at high rpm.
 4. Re-record after the fix and save a new healthy fingerprint.
 
 ## Notes for the detector
+- On a 50 Hz grid, 2-pole motors (~2940–3000 rpm) put 2× on top of the 100 Hz mains hum. The two beat together, so
+  L_2 (and therefore d12) is unreliable there; say so in the result instead of trusting the ratio.
 - Misalignment and looseness also raise 1×; imbalance is when 1× rises clearly more than 2×.
 - Use the ratio d12 (same-recording comparison), never raw levels: phone position and ambient noise change
   between recordings.
