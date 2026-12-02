@@ -10,9 +10,10 @@
  * returns a float in [0, 1).  Same seed → identical sequence every run.
  */
 export function mulberry32(seed: number): () => number {
-  let t = seed >>> 0;
+  let state = seed >>> 0;
   return () => {
-    t += 0x6D2B79F5;
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;
     t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -22,9 +23,10 @@ export function mulberry32(seed: number): () => number {
 /**
  * gaussian — standard-normal sample via the Box–Muller transform.
  * Consumes two values from `prng`.
+ * Uses u1 = 1 - prng() to keep u1 in (0, 1] and avoid ln(0).
  */
 export function gaussian(prng: () => number): number {
-  const u1 = prng();
+  const u1 = 1 - prng(); // (0, 1] — avoids ln(0)
   const u2 = prng();
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
 }

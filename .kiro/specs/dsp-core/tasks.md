@@ -113,7 +113,7 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
   - Author `src/detectors/registry.ts`: export `RegistryEntry` interface (`{ detector, ghost, profile }`) and an empty `registry: RegistryEntry[]` array; import types from `../types`
   - _Requirements: 3.16_
 
-- [ ] 14. Implement ghost simulator — PRNG and healthy signal
+- [x] 14. Implement ghost simulator — PRNG and healthy signal
   - [ ] 14.1 Implement `src/ghosts/prng.ts`
     - `mulberry32(seed)`: xorshift closure; same seed → same sequence; return float in [0,1)
     - `gaussian(prng)`: Box-Muller transform; return standard-normal sample
@@ -123,7 +123,7 @@ Every command must work in Windows PowerShell. No scaffolders run in the reposit
     - `makeHealthy(profile, fs, durationS, seed, options?)`: draw φ1,φ2 from `mulberry32(seed)`; `att1 = 10^(−fundamentalAttenuationDb/20)`; signal = `att1·0.05·sin(2π·fr·t+φ1) + 0.03·sin(2π·2·fr·t+φ2) + 0.04·sin(2π·2·lineHz·t)`; if `snrDb < Infinity` add Gaussian noise with `σ = sqrt(0.0105/10^(snrDb/10))`; scale by `10^(gainDb/20)`; return `Float32Array`
     - _Requirements: 4.3_
 
-- [ ] 15. Implement fault ghost functions
+- [x] 15. Implement fault ghost functions
   - [ ] 15.1 Implement `src/ghosts/imbalance.ts`
     - `makeImbalance(profile, fs, durationS, seed, A, options?)`: same PRNG seed as `makeHealthy`; add `A·sin(2π·fr·t+φ1)` to 1× in phase; forward `gainDb`, `snrDb` to noise
     - _Requirements: 4.4_
