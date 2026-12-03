@@ -12,5 +12,6 @@ export { bearingKinematics } from './kinematics';
 export { cfarThreshold } from './cfar';
 export { shaftOrderFeatures } from './orders';
 export { qualityGates } from './quality';
+export { rotorCombSearch } from './rotor-comb';
 export { analyze } from './analyze';
 export { bearingSeverity } from './bearing-severity';

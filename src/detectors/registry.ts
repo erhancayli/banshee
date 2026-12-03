@@ -10,6 +10,8 @@ import { makeMisalignmentGhost } from '../ghosts/misalignment';
 import { mechanicalLooseness } from './mechanical-looseness';
 import { makeMechanicalLooseness } from '../ghosts/mechanical-looseness';
 
+import { rotorBladeDefect } from './rotor-blade-defect';
+import { makeRotorBladeDefect } from '../ghosts/rotor-blade-defect';
 export interface RegistryEntry {
   detector: Detector;
   ghost: (seed: number, options: { gainDb?: number; snrDb?: number }) => Float32Array;
@@ -25,6 +27,14 @@ const PROFILE_6205_1450: MachineProfile = {
   bearing: { n: 9, dMm: 7.94, DMm: 39.04, phiDeg: 0, label: '6205 (CWRU test-rig geometry)' },
 };
 
+/** Small fan without bearing geometry: the rotor ghost is slowed by drag, the nameplate stays. */
+const PROFILE_FAN_1450: MachineProfile = {
+  id: 'fan-1450',
+  name: 'Small fan',
+  type: 'fan',
+  rpmNominal: 1450,
+  lineHz: 50,
+};
 export const registry: RegistryEntry[] = [
   {
     detector: bearingOuterRace,
@@ -50,5 +60,10 @@ export const registry: RegistryEntry[] = [
     detector: mechanicalLooseness,
     ghost: (seed, options) => makeMechanicalLooseness(PROFILE_6205_1450, seed, options),
     profile: PROFILE_6205_1450,
+  },
+  {
+    detector: rotorBladeDefect,
+    ghost: (seed, options) => makeRotorBladeDefect(PROFILE_FAN_1450, seed, options),
+    profile: PROFILE_FAN_1450,
   },
 ];

@@ -26,6 +26,7 @@ import { bearingKinematics } from './kinematics';
 import { shaftOrderFeatures } from './orders';
 import { cfarThreshold } from './cfar';
 import { searchScore } from './prominence';
+import { rotorCombSearch } from './rotor-comb';
 
 /**
  * Run the full BANSHEE analysis pipeline on a mono audio buffer.
@@ -90,6 +91,9 @@ export function analyze(
     };
   }
 
+  // Envelope comb summary (nameplate speed), stored so a baseline can suppress the rotor finding.
+  const rc = rotorCombSearch(env, nomHz);
+
   // 12. Assemble and return Analysis
   return {
     fs,
@@ -102,6 +106,7 @@ export function analyze(
       speedHz: fr,
       orders,
       bearing: bearingFeatures,
+      ...(rc ? { rotorComb: { g: rc.g, comb: rc.comb, fires: rc.fires } } : {}),
       recordedAt: new Date().toISOString(),
     },
   };

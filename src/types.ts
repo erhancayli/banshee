@@ -31,6 +31,16 @@ export interface OrderFeature {
   promDb: number;
 }
 
+/** Once-per-revolution comb found on the envelope spectrum (page rotor-blade-defect). */
+export interface RotorComb {
+  /** g*: best once-per-revolution frequency in Hz. */
+  g: number;
+  /** comb(g*) = sum over k = 1..6 of max(prom_env(k*g*) - 6, 0). */
+  comb: number;
+  /** True when the full rotor-blade-defect rule fires on this recording. */
+  fires: boolean;
+}
+
 export interface Features {
   speedHz: number;
   orders: OrderFeature[];
@@ -38,6 +48,8 @@ export interface Features {
     threshold: number;
     scores: Record<'BPFO' | 'BPFI', { score: number; fStar: number }>;
   };
+  /** Optional: envelope comb summary, used to suppress the rotor finding when the baseline already shows it. */
+  rotorComb?: RotorComb;
   recordedAt: string;
 }
 

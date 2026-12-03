@@ -9,6 +9,7 @@ import { makeBearingInnerRace } from '../ghosts/bearing-inner-race'
 import { makeImbalanceGhost } from '../ghosts/imbalance'
 import { makeMisalignmentGhost } from '../ghosts/misalignment'
 import { makeMechanicalLooseness } from '../ghosts/mechanical-looseness'
+import { makeRotorBladeDefect } from '../ghosts/rotor-blade-defect'
 
 export const RPM_MIN = 600
 export const RPM_MAX = 2900
@@ -46,6 +47,7 @@ const SEEDS: Record<string, number> = {
   imbalance: 1103,
   misalignment: 1104,
   'mechanical-looseness': 1105,
+  'rotor-blade-defect': 1106,
 }
 
 export function seedFor(faultId: string): number {
@@ -112,6 +114,9 @@ export function makeGhostSignal(choice: GhostChoice): GhostSignal | null {
       break
     case 'mechanical-looseness':
       samples = makeMechanicalLooseness(profile, seed, opts)
+      break
+    case 'rotor-blade-defect':
+      samples = makeRotorBladeDefect(profile, seed, opts)
       break
     default:
       return null

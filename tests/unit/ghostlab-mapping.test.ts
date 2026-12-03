@@ -37,6 +37,10 @@ describe('Ghost Lab mapping', () => {
     }
   })
 
+  it('lists rotor-blade-defect and keeps the rpm slider at 600-2900', () => {
+    expect(ghostFaultIds()).toContain('rotor-blade-defect')
+    expect([RPM_MIN, RPM_MAX]).toEqual([600, 2900])
+  })
   it('returns null for an unknown fault', () => {
     expect(makeGhostSignal({ faultId: 'nope', rpm: 1450, snrDb: 0, severity: 0.5 })).toBeNull()
   })

@@ -13,5 +13,7 @@ export { makeImbalanceGhost } from './imbalance';
 export type { ImbalanceGhostOptions } from './imbalance';
 export { makeMisalignmentGhost } from './misalignment';
 export type { MisalignmentGhostOptions } from './misalignment';
+export { makeRotorBladeDefect, rotorGhostParams } from './rotor-blade-defect';
+export type { RotorBladeGhostOptions } from './rotor-blade-defect';
 export { makeMechanicalLooseness } from './mechanical-looseness';
 export type { LoosenessGhostOptions } from './mechanical-looseness';
