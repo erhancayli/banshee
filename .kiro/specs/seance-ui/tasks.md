@@ -102,36 +102,36 @@ Hard constraints for every task:
     - `public/recorder-worklet.js` is plain JS that posts each 128-sample chunk.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10_
 
-  - [ ] 8.2 Write the recorder cleanup unit test
+  - [x] 8.2 Write the recorder cleanup unit test
     - `tests/unit/recorder.test.ts`: mocked `AudioContext` and `MediaStream`; calling `cleanup()` twice does not throw; `close` is skipped when the state is `closed`; `getUserMedia` constraints are as required.
     - _Requirements: 20.7, 4.2, 4.10_
 
 - [ ] 9. Build shared components
-  - [ ] 9.1 Create the theme and basic components
+  - [x] 9.1 Create the theme and basic components
     - `src/styles/theme.css` (serif stack Palatino/Georgia for headings and Spirit lines, system sans body, pill buttons with min-height 48 px, glow panels, 390 px layout without horizontal scroll, `prefers-reduced-motion` disables float/pulse/wail animations).
     - `src/components/`: `Spirit.tsx` (original SVG with two eyes and flowing tail, float when idle, red fast pulse when wailing), `SpiritLine.tsx`, `StepStrip.tsx` ("1 · choose", "2 · listen", "3 · verdict"), `HealthBadge.tsx` (text, icon, color), `PrimaryButton.tsx`, `QualityMessage.tsx` (three mischievous messages, "Try again" button), `Menu.tsx` (Grimoire, Ghost Lab, Engineer mode toggle, home).
     - In Engineer mode the Spirit and narrative lines are replaced by plain technical labels.
     - _Requirements: 12.6, 13.1, 13.2, 13.3, 13.4, 13.5, 16.1, 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.10, 17.14_
 
-  - [ ] 9.2 Create `src/components/EvidenceChart.tsx`
+  - [x] 9.2 Create `src/components/EvidenceChart.tsx`
     - Pure SVG, no chart library. Export the coordinate mapping as a pure function. 70 dB window below the highest plotted value, log-frequency x axis, non-finite or zero values clamped to the lower bound, labelled markers (text plus color), severity accent for evidence peaks, and a visually hidden text list of marker labels and frequencies.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6, 11.7_
 
-  - [ ] 9.3 Write property test for chart bounds
+  - [x] 9.3 Write property test for chart bounds
     - `tests/properties/evidence-chart-bounds.property.test.ts`: **Property 5: Evidence chart points stay in bounds** (include zero, NaN and infinite values).
     - **Validates: Requirements 11.5, 11.7**
 
-  - [ ] 9.4 Create `src/components/Spectrogram.tsx`
+  - [x] 9.4 Create `src/components/Spectrogram.tsx`
     - Canvas, fed by an `AnalyserNode` (`fftSize` 4096, `smoothingTimeConstant` 0), log-frequency axis 20 Hz – 20 kHz, scrolling so mist rises upward, brightness normalized to a slowly decaying recent maximum, Palette colors, no image assets. Export the brightness mapping as a pure function returning a value in [0, 1].
     - Under reduced motion, draw frames without decorative animation.
     - Expose the `AnalyserNode` from `startRecording` (extend `src/audio/recorder.ts` only if needed, keeping its tests passing).
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
-  - [ ] 9.5 Write property test for brightness mapping
+  - [x] 9.5 Write property test for brightness mapping
     - `tests/properties/spectrogram-brightness.property.test.ts`: **Property 8: Spectrogram brightness mapping is bounded**.
     - **Validates: Requirements 5.7**
 
-  - [ ] 9.6 Create `src/components/FindingCard.tsx`
+  - [-] 9.6 Create `src/components/FindingCard.tsx`
     - Fault name, explanation, confidence bar with numeric percentage, recommended action, "Read in the Grimoire" link to `#/grimoire/<faultId>`. In Engineer mode add score, threshold and every evidence frequency with its prominence in dB.
     - _Requirements: 10.8, 12.2_
 
