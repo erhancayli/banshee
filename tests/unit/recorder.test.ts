@@ -96,6 +96,20 @@ describe('startRecording', () => {
     expect(trackStop).toHaveBeenCalledTimes(1);
   });
 
+  it('exposes an analyser with fftSize 4096 and no smoothing when the context supports it', async () => {
+    const analyser = { ...node(), fftSize: 2048, smoothingTimeConstant: 0.8 };
+    const source = node();
+    (ctx as MockCtx & { createAnalyser?: () => unknown }).createAnalyser = vi.fn(() => analyser);
+    ctx.createMediaStreamSource = vi.fn(() => source);
+    const h = await startRecording();
+    expect(h.analyser).toBe(analyser);
+    expect(analyser.fftSize).toBe(4096);
+    expect(analyser.smoothingTimeConstant).toBe(0);
+    expect(source.connect).toHaveBeenCalledWith(analyser);
+    h.cleanup();
+    expect(analyser.disconnect).toHaveBeenCalledTimes(1);
+  });
+
   it('skips close() when the context is already closed', async () => {
     const h = await startRecording();
     ctx.state = 'closed';

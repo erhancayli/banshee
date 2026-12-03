@@ -1,4 +1,7 @@
 export const RECORD_SECONDS = 10;
+/** Live spectrogram analyser settings (tech.md: fftSize 4096, no smoothing). */
+export const ANALYSER_FFT_SIZE = 4096;
+export const ANALYSER_SMOOTHING = 0;
 
 export interface RecordingResult {
   samples: Float32Array;
@@ -11,6 +14,8 @@ export interface RecorderHandle {
   /** Idempotent: stops tracks, disconnects nodes, closes the context unless already closed. */
   cleanup(): void;
   fs: number;
+  /** Tap on the microphone source for the live spectrogram (absent if the context cannot create one). */
+  analyser?: AnalyserNode;
 }
 
 /**
@@ -36,6 +41,7 @@ export async function startRecording(
   let source: MediaStreamAudioSourceNode | undefined;
   let worklet: AudioWorkletNode | undefined;
   let sink: GainNode | undefined;
+  let analyser: AnalyserNode | undefined;
   let cleaned = false;
   let stopped = false;
   let finished = false;
@@ -85,6 +91,10 @@ export async function startRecording(
       const g = sink;
       safe(() => g.disconnect());
     }
+    if (analyser) {
+      const a = analyser;
+      safe(() => a.disconnect());
+    }
     if (ctx.state !== 'closed') {
       safe(() => {
         void ctx.close().catch(() => undefined);
@@ -128,6 +138,15 @@ export async function startRecording(
     worklet.connect(sink);
     sink.connect(ctx.destination);
 
+    // Side tap for the live spectrogram. An AnalyserNode is processed without a path to
+    // destination, so it does not need to join the zero-gain sink chain.
+    if (typeof ctx.createAnalyser === 'function') {
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = ANALYSER_FFT_SIZE;
+      analyser.smoothingTimeConstant = ANALYSER_SMOOTHING;
+      source.connect(analyser);
+    }
+
     worklet.port.onmessage = (e: MessageEvent<Float32Array>) => {
       if (stopped) return;
       chunks.push(e.data);
@@ -141,5 +160,5 @@ export async function startRecording(
     throw err;
   }
 
-  return { stop, cleanup, fs };
+  return { stop, cleanup, fs, analyser };
 }
