@@ -1,0 +1,336 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up the app shell, tooling and scripts": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068252
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290075595
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796292604794
+      }
+    ],
+    "2.1 Create `src/audio/wav.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068328
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796292764651
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293131534
+      }
+    ],
+    "2.2 Write unit tests and the round-trip property test for the WAV parser": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068412
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293131976
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293476088
+      }
+    ],
+    "3.1 Create `src/workers/thin.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068495
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293476535
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293881510
+      }
+    ],
+    "3.2 Write unit tests and the property test for thinning": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068571
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293881972
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796294217362
+      }
+    ],
+    "4.1 Create `src/storage/storage.ts`, `src/storage/machines.ts` and `src/storage/settings.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068647
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796294218008
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796294911678
+      }
+    ],
+    "4.2 Write property and unit tests for storage": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068721
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796294911078
+      }
+    ],
+    "5.1 Create `src/detectors/diagnose.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068828
+      }
+    ],
+    "5.2 Write property test for determinism": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068896
+      }
+    ],
+    "5.3 Write property test for monotonicity": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290068963
+      }
+    ],
+    "5.4 Write unit tests for `diagnose()`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069030
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069088
+      }
+    ],
+    "7.1 Create `src/workers/analyze.worker.ts` and `src/workers/client.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069154
+      }
+    ],
+    "7.2 Create `src/audio/loader.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069229
+      }
+    ],
+    "8.1 Create `src/audio/recorder.ts` and `public/recorder-worklet.js`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069285
+      }
+    ],
+    "8.2 Write the recorder cleanup unit test": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069351
+      }
+    ],
+    "9.1 Create the theme and basic components": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069420
+      }
+    ],
+    "9.2 Create `src/components/EvidenceChart.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069486
+      }
+    ],
+    "9.3 Write property test for chart bounds": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069636
+      }
+    ],
+    "9.4 Create `src/components/Spectrogram.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069703
+      }
+    ],
+    "9.5 Write property test for brightness mapping": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069770
+      }
+    ],
+    "9.6 Create `src/components/FindingCard.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069844
+      }
+    ],
+    "10.1 Create `src/grimoire/loadPages.ts` and `src/pages/GrimoirePage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069904
+      }
+    ],
+    "10.2 Write the markup-safety property and unit tests": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290069995
+      }
+    ],
+    "11.1 Create `src/ghostlab/mapping.ts` and `src/pages/GhostLabPage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070065
+      }
+    ],
+    "11.2 Write unit tests for the Ghost Lab mapping": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070128
+      }
+    ],
+    "12.1 Create `src/app/router.ts` and `src/app/AppState.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070194
+      }
+    ],
+    "12.2 Create `src/pages/SeancePage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070253
+      }
+    ],
+    "12.3 Create `src/pages/MachineCardPage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070322
+      }
+    ],
+    "12.4 Create `src/pages/ListenPage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070386
+      }
+    ],
+    "12.5 Create `src/pages/DiagnosisPage.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070454
+      }
+    ],
+    "12.6 Create `src/app/App.tsx` and wire `src/main.tsx`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070529
+      }
+    ],
+    "12.7 Write component smoke tests and the machine-card validation tests": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070598
+      }
+    ],
+    "13. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070671
+      }
+    ],
+    "14.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070748
+      }
+    ],
+    "14.2 Build and run the end-to-end check": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796290070825
+      }
+    ],
+    "2. Implement the WAV parser": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796293476170
+      }
+    ],
+    "3. Implement spectrum thinning": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796294217504
+      }
+    ]
+  }
+}
