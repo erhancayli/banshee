@@ -10,7 +10,7 @@
  * Ranking against imbalance/misalignment ("also possible") is done by rankFindings.
  */
 import type { Analysis, Detector, Evidence, Features, Finding, MachineProfile, OrderFeature } from '../types';
-import { HALF_ORDERS, HIGHER_ORDERS, getOrder, isStrong, rampConfidence, strongCount } from '../dsp/shaft-rules';
+import { HALF_ORDERS, HIGHER_ORDERS, getOrder, isStrong, rampConfidence, speedsAgree, strongCount } from '../dsp/shaft-rules';
 
 const MIN_NEW_ORDERS = 3;
 const ALARM_NEW_ORDERS = 5;
@@ -25,6 +25,7 @@ export const mechanicalLooseness: Detector = {
   family: 'shaft',
   detect(a: Analysis, _m: MachineProfile, baseline?: Features): Finding | null {
     if (!baseline) return null;
+    if (!speedsAgree(a.speedHz, baseline.speedHz)) return null;
     const cur = a.features.orders;
     const base = baseline.orders;
     if (!getOrder(cur, 1) || !getOrder(base, 1)) return null;
@@ -35,6 +36,10 @@ export const mechanicalLooseness: Detector = {
       return isStrong(cur, h) && pb !== undefined && pb < BASELINE_QUIET_HALF_ORDER_DB;
     });
     if (newOrders < MIN_NEW_ORDERS && newHalf.length === 0) return null;
+    // The ramp starts one order below the threshold: firing with exactly MIN_NEW_ORDERS (3) is a watch
+    // with low but non-zero confidence, never 0 %.
+    const confidence = newHalf.length > 0 ? 1 : rampConfidence(newOrders, MIN_NEW_ORDERS - 1, ALARM_NEW_ORDERS);
+    if (!(confidence > 0)) return null; // never report a finding with confidence 0
 
     const alarm = newHalf.length > 0 || newOrders >= ALARM_NEW_ORDERS;
     const fr = a.speedHz;
@@ -63,7 +68,7 @@ export const mechanicalLooseness: Detector = {
       family: 'shaft',
       score: Math.max(newOrders, 0),
       threshold: MIN_NEW_ORDERS,
-      confidence: newHalf.length > 0 ? 1 : rampConfidence(newOrders, MIN_NEW_ORDERS, ALARM_NEW_ORDERS),
+      confidence,
       severity: alarm ? 'alarm' : 'watch',
       evidence,
       explanation:

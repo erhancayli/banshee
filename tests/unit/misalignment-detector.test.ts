@@ -8,8 +8,8 @@ const M: MachineProfile = { id: 'm', name: 'm', type: 'motor', rpmNominal: 1450,
 function stub(orders: OrderFeature[], speedHz = 24.17): Analysis {
   return { features: { speedHz, orders, recordedAt: '' }, speedHz } as unknown as Analysis;
 }
-function base(orders: OrderFeature[]): Features {
-  return { speedHz: 24.17, orders, recordedAt: '' };
+function base(orders: OrderFeature[], speedHz = 24.17): Features {
+  return { speedHz, orders, recordedAt: '' };
 }
 
 const healthy = mkOrders({ 1: [-26, 30], 2: [-30, 30] });
@@ -51,7 +51,7 @@ describe('misalignment detector (rule on order features)', () => {
 
   it('mentions the mains hum when 2× is within 2 Hz of a hum line', () => {
     const o = mkOrders({ 1: [-26, 30], 2: [-18, 30] });
-    expect(misalignment.detect(stub(o, 49.6), M, base(healthy))?.explanation).toContain('mains hum');
+    expect(misalignment.detect(stub(o, 49.6), M, base(healthy, 49.6))?.explanation).toContain('mains hum');
     expect(misalignment.detect(stub(o, 24.17), M, base(healthy))?.explanation).not.toContain('mains hum');
   });
 

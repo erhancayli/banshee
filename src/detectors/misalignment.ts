@@ -8,7 +8,7 @@
  * Needs a baseline: returns null without one.
  */
 import type { Analysis, Detector, Evidence, Features, Finding, MachineProfile } from '../types';
-import { d12, getOrder, nearHumLine, rampConfidence } from '../dsp/shaft-rules';
+import { d12, getOrder, nearHumLine, rampConfidence, speedsAgree } from '../dsp/shaft-rules';
 
 const WATCH_DB = 6;
 const ALARM_DB = 10;
@@ -20,6 +20,7 @@ export const misalignment: Detector = {
   family: 'shaft',
   detect(a: Analysis, m: MachineProfile, baseline?: Features): Finding | null {
     if (!baseline) return null;
+    if (!speedsAgree(a.speedHz, baseline.speedHz)) return null;
     const orders = a.features.orders;
     const o1 = getOrder(orders, 1);
     const o2 = getOrder(orders, 2);
@@ -31,6 +32,8 @@ export const misalignment: Detector = {
     if (d === undefined) return null;
     const growth = -d; // how much 2× grew relative to 1×
     if (growth < WATCH_DB) return null;
+    const confidence = rampConfidence(growth, WATCH_DB, ALARM_DB);
+    if (!(confidence > 0)) return null; // never report a finding with confidence 0
 
     const fr = a.speedHz;
     const notes: string[] = [];
@@ -55,7 +58,7 @@ export const misalignment: Detector = {
       family: 'shaft',
       score: growth,
       threshold: WATCH_DB,
-      confidence: rampConfidence(growth, WATCH_DB, ALARM_DB),
+      confidence,
       severity: growth >= ALARM_DB ? 'alarm' : 'watch',
       evidence,
       explanation:

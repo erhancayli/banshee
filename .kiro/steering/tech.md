@@ -110,6 +110,10 @@ All functions pure, in `src/dsp/`, no DOM. Input: mono `Float32Array x`, sample 
     Prototype (60 trials each, speed 600–3000 rpm, gain change ±6 dB, ambient SNR varying −5…10 dB between
     recordings): healthy 60/60 silent, imbalance 60/60, misalignment 60/60, looseness 60/60 (3 also flagged
     misalignment → handled by the ranking rule).
+    Order levels are only comparable at the same shaft speed: shaft detectors compare with the baseline only if
+    `speedHz` and `baseline.speedHz` agree within 3 %; otherwise they return null and the diagnosis notes "The speed
+    differs from the healthy fingerprint, so I skipped the shaft comparison. Record at the same speed as the
+    fingerprint." No detector reports a finding with confidence 0 (it returns null instead).
     Shaft faults need a baseline to raise the health state; without one they appear only as an informational
     "signature" card inviting the user to save a healthy fingerprint.
     Bearing faults are detected without a baseline (their envelope harmonics are abnormal in themselves).

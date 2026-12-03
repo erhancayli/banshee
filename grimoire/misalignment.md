@@ -40,3 +40,4 @@ common hidden cause of repeated bearing failures.
   explanation when 2× is within 2 Hz of a hum line.
 - Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
 - Severity (engineer decision): *watch* when -d12 >= watch_db, *alarm* when -d12 >= alarm_db. Needs a baseline; without one the detector stays silent.
+- Order levels are comparable only at the same shaft speed: the baseline comparison runs only if the measured speed is within 3 % of the fingerprint's speed. Otherwise the detector stays silent and the diagnosis says so.

@@ -37,3 +37,4 @@ Parts start to hit and separate once per revolution, which creates many harmonic
 - Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
 - Severity (engineer decision): *watch* when 3–4 new strong orders appear versus the baseline, *alarm* when 5 or more do, or when a new half-order (0.5×, 1.5×, 2.5×) appears.
 - Needs a baseline; without one the detector stays silent. When it fires it ranks first; imbalance and misalignment are then listed only as 'also possible'.
+- Order levels are comparable only at the same shaft speed: the baseline comparison runs only if the measured speed is within 3 % of the fingerprint's speed. Otherwise the detector stays silent and the diagnosis says so.

@@ -5,7 +5,7 @@
 import type { Analysis, Features, Finding, MachineProfile } from '../types';
 import { registry } from './registry';
 import { rankFindings } from './rank';
-import { getOrder, isStrong, nearHumLine } from '../dsp/shaft-rules';
+import { getOrder, isStrong, nearHumLine, speedsAgree } from '../dsp/shaft-rules';
 
 export type HealthState = 'Silent' | 'Whispering' | 'Wailing';
 
@@ -28,6 +28,8 @@ export function healthOf(findings: Finding[]): HealthState {
 
 export const ROTOR_NORMAL_PATTERN_NOTE =
   'If this machine is healthy, this may be its own normal once-per-revolution pattern: save a healthy fingerprint and listen again.';
+export const SPEED_MISMATCH_NOTE =
+  'The speed differs from the healthy fingerprint, so I skipped the shaft comparison. Record at the same speed as the fingerprint.';
 const LEVEL_CHANGE_DB = 6;
 
 function overallLevelChanged(a: Analysis, baseline: Features): boolean {
@@ -72,7 +74,9 @@ export function diagnose(
       text: '2× the shaft speed sits on the mains hum line, so the 2× reading is unreliable.',
     });
   }
-  if (baseline && found.length === 0 && overallLevelChanged(a, baseline)) {
+  const speedMismatch = baseline !== undefined && !speedsAgree(a.speedHz, baseline.speedHz);
+  if (speedMismatch) notes.push({ text: SPEED_MISMATCH_NOTE });
+  if (baseline && !speedMismatch && found.length === 0 && overallLevelChanged(a, baseline)) {
     notes.push({ text: 'Overall level changed. Check phone placement.' });
   }
   if (!baseline && found.some((f) => f.faultId === 'rotor-blade-defect')) {

@@ -70,3 +70,11 @@ export function rampConfidence(value: number, watchDb: number, alarmDb: number):
   if (alarmDb <= watchDb) return value >= alarmDb ? 1 : 0;
   return Math.min(1, Math.max(0, (value - watchDb) / (alarmDb - watchDb)));
 }
+
+/** Order levels of two recordings are comparable only at the same shaft speed: within 3 %. */
+export const SPEED_AGREE_TOL = 0.03;
+export function speedsAgree(currentHz: number, baselineHz: number): boolean {
+  if (!(currentHz > 0) || !(baselineHz > 0)) return false;
+  // 1e-9: exactly 3 % must not fail on floating-point noise.
+  return Math.abs(currentHz - baselineHz) / baselineHz <= SPEED_AGREE_TOL + 1e-9;
+}

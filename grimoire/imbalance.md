@@ -41,3 +41,4 @@ The force grows with the square of speed, so imbalance hurts more at high rpm.
 - Without a baseline only show the informational signature card (dominant 1×), never an alarm.
 - Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
 - Severity (engineer decision): *watch* when d12 >= watch_db, *alarm* when d12 >= alarm_db. Needs a baseline; without one the detector stays silent.
+- Order levels are comparable only at the same shaft speed: the baseline comparison runs only if the measured speed is within 3 % of the fingerprint's speed. Otherwise the detector stays silent and the diagnosis says so.

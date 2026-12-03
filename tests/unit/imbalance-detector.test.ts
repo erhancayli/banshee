@@ -11,8 +11,8 @@ function stub(orders: OrderFeature[], speedHz = 24.17): Analysis {
     speedHz,
   } as unknown as Analysis;
 }
-function base(orders: OrderFeature[]): Features {
-  return { speedHz: 24.17, orders, recordedAt: '' };
+function base(orders: OrderFeature[], speedHz = 24.17): Features {
+  return { speedHz, orders, recordedAt: '' };
 }
 
 const healthy = mkOrders({ 1: [-30, 30], 2: [-34, 30] });
@@ -47,7 +47,7 @@ describe('imbalance detector (rule on order features)', () => {
 
   it('warns that d12 is unreliable when 2× sits on the mains hum', () => {
     const o = mkOrders({ 1: [-18, 30], 2: [-34, 30] });
-    const hum = imbalance.detect(stub(o, 49.6), M, base(healthy)); // 2× = 99.2 Hz
+    const hum = imbalance.detect(stub(o, 49.6), M, base(healthy, 49.6)); // 2× = 99.2 Hz
     expect(hum?.explanation).toContain('mains hum');
     const clear = imbalance.detect(stub(o, 24.17), M, base(healthy));
     expect(clear?.explanation).not.toContain('mains hum');

@@ -8,7 +8,7 @@
  * Needs a baseline: returns null without one.
  */
 import type { Analysis, Detector, Evidence, Features, Finding, MachineProfile } from '../types';
-import { d12, getOrder, nearHumLine, rampConfidence } from '../dsp/shaft-rules';
+import { d12, getOrder, nearHumLine, rampConfidence, speedsAgree } from '../dsp/shaft-rules';
 
 const WATCH_DB = 6;
 const ALARM_DB = 10;
@@ -19,6 +19,7 @@ export const imbalance: Detector = {
   family: 'shaft',
   detect(a: Analysis, m: MachineProfile, baseline?: Features): Finding | null {
     if (!baseline) return null;
+    if (!speedsAgree(a.speedHz, baseline.speedHz)) return null;
     const orders = a.features.orders;
     const o1 = getOrder(orders, 1);
     const o2 = getOrder(orders, 2);
@@ -26,6 +27,8 @@ export const imbalance: Detector = {
 
     const d = d12(orders, baseline.orders);
     if (d === undefined || d < WATCH_DB) return null;
+    const confidence = rampConfidence(d, WATCH_DB, ALARM_DB);
+    if (!(confidence > 0)) return null; // never report a finding with confidence 0
 
     const fr = a.speedHz;
     const humNote = nearHumLine(2 * fr, m.lineHz)
@@ -43,7 +46,7 @@ export const imbalance: Detector = {
       family: 'shaft',
       score: d,
       threshold: WATCH_DB,
-      confidence: rampConfidence(d, WATCH_DB, ALARM_DB),
+      confidence,
       severity: d >= ALARM_DB ? 'alarm' : 'watch',
       evidence,
       explanation:

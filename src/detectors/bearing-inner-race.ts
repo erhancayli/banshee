@@ -38,6 +38,7 @@ export const bearingInnerRace: Detector = {
     if (other.score >= own.score) return null; // outer race is the better (or equal) candidate
 
     const confidence = Math.min(1, Math.max(0, (own.score - b.threshold) / 10));
+    if (!(confidence > 0)) return null; // never report a finding with confidence 0
     const baseScore = baseline?.bearing?.scores.BPFI.score;
     const severity = bearingSeverity(own.score, b.threshold, baseScore);
 

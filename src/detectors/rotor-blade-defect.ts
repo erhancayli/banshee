@@ -26,6 +26,8 @@ export const rotorBladeDefect: Detector = {
     const res = rotorCombSearch(a.env, m.rpmNominal / 60, exclude);
     if (!res || !res.fires) return null;
 
+    const confidence = Math.min(1, Math.max(0, (res.comb - COMB_MIN) / CONFIDENCE_SPAN));
+    if (!(confidence > 0)) return null; // never report a finding with confidence 0
     const severity = res.meanOddProm >= ODD_ALARM_DB ? 'alarm' : 'watch';
     const evidence: Evidence[] = [];
     for (let k = 1; k <= COMB_HARMONICS; k++) {
@@ -42,7 +44,7 @@ export const rotorBladeDefect: Detector = {
       family: 'flow',
       score: res.comb,
       threshold: COMB_MIN,
-      confidence: Math.min(1, Math.max(0, (res.comb - COMB_MIN) / CONFIDENCE_SPAN)),
+      confidence,
       severity,
       evidence,
       explanation:
