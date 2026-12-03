@@ -3,6 +3,12 @@ import { bearingOuterRace } from './bearing-outer-race';
 import { makeBearingOuterRace } from '../ghosts/bearing-outer-race';
 import { bearingInnerRace } from './bearing-inner-race';
 import { makeBearingInnerRace } from '../ghosts/bearing-inner-race';
+import { imbalance } from './imbalance';
+import { makeImbalanceGhost } from '../ghosts/imbalance';
+import { misalignment } from './misalignment';
+import { makeMisalignmentGhost } from '../ghosts/misalignment';
+import { mechanicalLooseness } from './mechanical-looseness';
+import { makeMechanicalLooseness } from '../ghosts/mechanical-looseness';
 
 export interface RegistryEntry {
   detector: Detector;
@@ -28,6 +34,21 @@ export const registry: RegistryEntry[] = [
   {
     detector: bearingInnerRace,
     ghost: (seed, options) => makeBearingInnerRace(PROFILE_6205_1450, seed, options),
+    profile: PROFILE_6205_1450,
+  },
+  {
+    detector: imbalance,
+    ghost: (seed, options) => makeImbalanceGhost(PROFILE_6205_1450, seed, options),
+    profile: PROFILE_6205_1450,
+  },
+  {
+    detector: misalignment,
+    ghost: (seed, options) => makeMisalignmentGhost(PROFILE_6205_1450, seed, options),
+    profile: PROFILE_6205_1450,
+  },
+  {
+    detector: mechanicalLooseness,
+    ghost: (seed, options) => makeMechanicalLooseness(PROFILE_6205_1450, seed, options),
     profile: PROFILE_6205_1450,
   },
 ];

@@ -13,7 +13,7 @@ severity:
   alarm_db: 10
 ghost:
   recipe: "healthy background with the 2x amplitude raised from 0.03 to 0.03 + A (same phase), A in [0.08, 0.3]; baseline = same machine with A = 0, different noise seed, gain change up to ±6 dB, ambient SNR varying"
-  speed_rpm: [600, 3000]
+  speed_rpm: [600, 2900]
   snr_db: [-5, 10]
 ---
 
@@ -38,3 +38,5 @@ common hidden cause of repeated bearing failures.
 - 2-pole motors on a 50 Hz grid run at ~2950–2990 rpm, so 2× (≈ 98–99.7 Hz) sits next to the 100 Hz magnetic hum.
   The hum adds a constant level to 2×, which makes misalignment less sensitive on these machines: say so in the
   explanation when 2× is within 2 Hz of a hum line.
+- Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
+- Severity (engineer decision): *watch* when -d12 >= watch_db, *alarm* when -d12 >= alarm_db. Needs a baseline; without one the detector stays silent.

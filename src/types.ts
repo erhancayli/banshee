@@ -67,6 +67,8 @@ export interface Finding {
   confidence: number;
   severity?: 'watch' | 'alarm';
   evidence: Evidence[];
+  /** Set by rankFindings: listed after a higher-ranked finding that explains the same symptoms. */
+  alsoPossible?: boolean;
   explanation: string;
   action: string;
 }

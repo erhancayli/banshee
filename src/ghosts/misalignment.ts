@@ -62,3 +62,33 @@ export function makeMisalignment(
 
   return x;
 }
+
+/**
+ * Page recipe for `misalignment`: A in [0.08, 0.3] (drawn from the seed unless given),
+ * SNR in [-5, 10] dB (default 10 = clean recording), optional gain change.
+ * "Severity" of this ghost is the amplitude A.
+ */
+export interface MisalignmentGhostOptions {
+  speedRpm?: number;
+  amplitude?: number;
+  snrDb?: number;
+  gainDb?: number;
+  durationS?: number;
+  fs?: number;
+}
+
+export function makeMisalignmentGhost(
+  profile: MachineProfile,
+  seed: number,
+  options: MisalignmentGhostOptions = {},
+): Float32Array {
+  const A = options.amplitude ?? 0.08 + 0.22 * mulberry32((seed ^ 0x2545f491) >>> 0)();
+  return makeMisalignment(
+    { ...profile, rpmNominal: options.speedRpm ?? profile.rpmNominal },
+    options.fs ?? 48000,
+    options.durationS ?? 6,
+    seed,
+    A,
+    { snrDb: options.snrDb ?? 10, gainDb: options.gainDb ?? 0 },
+  );
+}

@@ -13,7 +13,7 @@ severity:
   alarm_db: 10
 ghost:
   recipe: "healthy background with 1x and 2x raised by U(0.02, 0.08) each, plus orders k = 3..10 with amplitude U(0.02, 0.08) (random phase) and 0.04*sin(2*pi*0.5*fr*t); baseline = healthy, different seed, gain change up to ±6 dB, ambient SNR varying"
-  speed_rpm: [600, 3000]
+  speed_rpm: [600, 2900]
   snr_db: [-5, 10]
 ---
 
@@ -34,3 +34,6 @@ Parts start to hit and separate once per revolution, which creates many harmonic
 ## Notes for the detector
 - Uses prominence counts (gain-invariant), so a different phone position does not fake looseness.
 - Bearing damage in late stages can also raise many harmonics; if a bearing finding exists, mention both.
+- Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
+- Severity (engineer decision): *watch* when 3–4 new strong orders appear versus the baseline, *alarm* when 5 or more do, or when a new half-order (0.5×, 1.5×, 2.5×) appears.
+- Needs a baseline; without one the detector stays silent. When it fires it ranks first; imbalance and misalignment are then listed only as 'also possible'.

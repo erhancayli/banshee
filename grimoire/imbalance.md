@@ -13,7 +13,7 @@ severity:
   alarm_db: 10
 ghost:
   recipe: "healthy background with the 1x amplitude raised from 0.05 to 0.05 + A (same phase), A in [0.1, 0.4]; baseline = same machine with A = 0, different noise seed, gain change up to ±6 dB, ambient SNR varying"
-  speed_rpm: [600, 3000]
+  speed_rpm: [600, 2900]
   snr_db: [-5, 10]
 ---
 
@@ -39,3 +39,5 @@ The force grows with the square of speed, so imbalance hurts more at high rpm.
 - Use the ratio d12 (same-recording comparison), never raw levels: phone position and ambient noise change
   between recordings.
 - Without a baseline only show the informational signature card (dominant 1×), never an alarm.
+- Validated speed range is 600–2900 rpm. Known limitation: on 2-pole motors above ~2900 rpm (50 Hz grid) 2× falls on the 100 Hz mains hum, so L_2 is unreliable and ratio rules involving 2× lose sensitivity; this range is not covered by the property tests.
+- Severity (engineer decision): *watch* when d12 >= watch_db, *alarm* when d12 >= alarm_db. Needs a baseline; without one the detector stays silent.

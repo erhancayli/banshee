@@ -7,3 +7,6 @@ Hear the wail before the machine dies — phone-based machine fault diagnosis, b
 |---|---|---|---|---|
 | bearing-outer-race | Rolling bearing: outer race defect | envelope | BPFO = n/2 · fr · (1 − (d/D)·cos φ), searchScore above CFAR threshold | 7 |
 | bearing-inner-race | Rolling bearing: inner race defect | envelope | BPFI = n/2 · fr · (1 + (d/D)·cos φ), searchScore above CFAR threshold, ±1× sidebands as evidence | 8 |
+| imbalance | Imbalance (unbalance) | raw | 1× grows relative to 2× versus baseline: P_1 ≥ 10 dB and d12 ≥ 6 dB | 6 |
+| misalignment | Shaft misalignment | raw | 2× grows relative to 1× versus baseline: P_2 ≥ 10 dB, −d12 ≥ 6 dB, L_2 ≥ L_1 − 6 dB | 6 |
+| mechanical-looseness | Mechanical looseness | raw | ≥ 3 new strong harmonics (2×–10×) versus baseline, or a new 0.5×/1.5×/2.5× | 6 |
