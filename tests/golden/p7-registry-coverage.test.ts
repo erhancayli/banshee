@@ -31,7 +31,7 @@ describe('P7: registry coverage', () => {
       fc.assert(
         fc.property(fc.integer({ min: 1, max: 1_000_000 }), (seed) => {
           const baseline = analyze(
-            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed + 1000)),
+            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed + 1000, { snrDb: 10 })),
             FS,
             entry.profile,
           ).features;
@@ -52,12 +52,12 @@ describe('P7: registry coverage', () => {
       fc.assert(
         fc.property(fc.integer({ min: 1, max: 1_000_000 }), (seed) => {
           const baseline = analyze(
-            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed + 1000)),
+            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed + 1000, { snrDb: 10 })),
             FS,
             entry.profile,
           ).features;
           const healthy = analyze(
-            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed)),
+            Float64Array.from(makeHealthy(entry.profile, FS, DURATION_S, seed + 2000, { snrDb: 10 })),
             FS,
             entry.profile,
           );

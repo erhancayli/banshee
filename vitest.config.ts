@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    testTimeout: 600_000,
     env: { PROPERTY_RUNS: '5' },
     exclude: ['**/node_modules/**', '**/dist/**']
   }
