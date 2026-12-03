@@ -6,7 +6,8 @@ import type { QualityProblem } from '../components/QualityMessage'
  * threshold constants), so the two remaining limits from tech.md live here, once.
  */
 export const MIN_DURATION_S = 8
-export const MIN_RMS_DBFS = -60
+/** -85, not -60: raw iPhone audio (AGC off) is -70...-50 dBFS on a machine housing; analysis is prominence-based. */
+export const MIN_RMS_DBFS = -85
 
 /** First problem in the order too short, clipped, too quiet; null when the recording is usable. */
 export function qualityProblem(q: Analysis['quality']): QualityProblem | null {

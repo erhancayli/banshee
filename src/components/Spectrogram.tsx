@@ -204,7 +204,6 @@ export function Spectrogram({ analyser, active, heightPx = 220, widthPx = 360 }:
             {t >= 1000 ? `${t / 1000} kHz` : `${t} Hz`}
           </span>
         ))}
-        <span style={{ position: 'absolute', right: 0 }}>20 kHz</span>
       </div>
     </figure>
   )

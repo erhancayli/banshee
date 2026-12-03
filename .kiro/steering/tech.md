@@ -23,7 +23,12 @@ inclusion: always
 - Live spectrogram: AnalyserNode, fftSize 4096, smoothingTimeConstant 0, log-frequency axis 20 Hz – 20 kHz.
 - File upload: `decodeAudioData`, mix to mono.
 - Quality gates before analysis: length ≥ 8 s for full diagnosis; clipping if > 0.1 % of samples have |x| ≥ 0.999
-  ("too loud, move the phone back"); too quiet if RMS < −60 dBFS ("move closer").
+  ("too loud, move the phone back"); too quiet if RMS < −85 dBFS ("move closer").
+  Why −85: with autoGainControl off, an iPhone delivers about −70…−50 dBFS on a machine housing (measured: −67.1 dBFS
+  on a running fan with a working microphone). The analysis is prominence-based, so these levels are fine; −60 rejected
+  good recordings. True silence is a separate guard: if the peak |x| of the whole recording is below 1e-6 the microphone
+  sent nothing ("My ears are blocked: the microphone sent only silence. Close other apps that use the microphone and try
+  again, or upload a Voice Memo.") and no analysis runs.
 - Requires HTTPS (Vercel/Netlify provide it). iOS Safari: resume the AudioContext inside the tap handler.
 
 ## Analysis pipeline — implement EXACTLY this (validated in a prototype)

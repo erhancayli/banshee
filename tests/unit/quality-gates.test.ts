@@ -1,13 +1,14 @@
 /**
  * Unit tests for qualityGates (src/dsp/quality.ts).
- * Thresholds (8 s, -60 dBFS) are applied here on the returned values.
+ * Thresholds (8 s, -85 dBFS) are applied here on the returned values.
  * Validates: Requirements 6.4
  */
 import { describe, it, expect } from 'vitest';
 import { qualityGates } from '../../src/dsp/quality';
+import { MIN_RMS_DBFS } from '../../src/pages/diagnosisQuality';
 
 const MIN_DURATION_S = 8;
-const QUIET_DBFS = -60;
+const QUIET_DBFS = MIN_RMS_DBFS;
 
 /** Constant signal whose RMS equals `db` dBFS exactly. */
 function constAtDb(n: number, db: number): Float64Array {
@@ -25,13 +26,13 @@ describe('qualityGates', () => {
     expect(short.durationS >= MIN_DURATION_S).toBe(false);
   });
 
-  it('-61 dBFS is below the quiet limit, -59 dBFS is above it', () => {
+  it('-86 dBFS is below the quiet limit, -84 dBFS is above it', () => {
     const fs = 1000;
-    const quiet = qualityGates(constAtDb(8000, -61), fs);
-    const loud = qualityGates(constAtDb(8000, -59), fs);
-    expect(quiet.rmsDbfs).toBeCloseTo(-61, 6);
+    const quiet = qualityGates(constAtDb(8000, -86), fs);
+    const loud = qualityGates(constAtDb(8000, -84), fs);
+    expect(quiet.rmsDbfs).toBeCloseTo(-86, 6);
     expect(quiet.rmsDbfs < QUIET_DBFS).toBe(true);
-    expect(loud.rmsDbfs).toBeCloseTo(-59, 6);
+    expect(loud.rmsDbfs).toBeCloseTo(-84, 6);
     expect(loud.rmsDbfs < QUIET_DBFS).toBe(false);
   });
 

@@ -8,6 +8,7 @@ import { navigate } from '../app/router'
 import { loadAudioFile } from '../audio/loader'
 import { RECORD_SECONDS, startRecording } from '../audio/recorder'
 import type { RecorderHandle } from '../audio/recorder'
+import { SILENT_MIC_MESSAGE, isSilentSamples } from '../audio/silence-guard'
 import { getMachine } from '../storage/machines'
 import { AnalysisClient } from '../workers/client'
 import type { Analysis, MachineProfile } from '../types'
@@ -16,7 +17,7 @@ export interface ListenPageProps {
   machineId: string
 }
 
-type Phase = 'idle' | 'starting' | 'recording' | 'thinking' | 'denied' | 'badfile' | 'failed'
+type Phase = 'idle' | 'starting' | 'recording' | 'thinking' | 'denied' | 'silent' | 'badfile' | 'failed'
 
 const LISTEN_LINE = "Hold me against the machine. I'm listening…"
 const THINK_LINE = 'Shh… let me think.'
@@ -94,6 +95,10 @@ export default function ListenPage({ machineId }: ListenPageProps) {
       (r) => {
         if (!aliveRef.current) return
         setAnalyser(null)
+        if (isSilentSamples(r.samples)) {
+          setPhase('silent')
+          return
+        }
         void analyze(r.samples, r.fs)
       },
     ).then(
@@ -174,6 +179,17 @@ export default function ListenPage({ machineId }: ListenPageProps) {
     )
   }
 
+  if (phase === 'silent') {
+    return (
+      <main className="listen">
+        <SpiritLine text={SILENT_MIC_MESSAGE} technicalLabel="Microphone delivered only silence" engineerMode={app.engineerMode} />
+        <StepStrip current={2} />
+        <p role="alert">{SILENT_MIC_MESSAGE}</p>
+        {upload}
+        <PrimaryButton onClick={tryAgain}>Try again</PrimaryButton>
+      </main>
+    )
+  }
   if (phase === 'badfile' || phase === 'failed') {
     const msg = phase === 'badfile' ? BAD_FILE_LINE : FAILED_LINE
     return (

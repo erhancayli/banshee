@@ -9,7 +9,7 @@ export const QUALITY_TEXT: Record<QualityProblem, string> = {
 }
 
 const QUALITY_TECH: Record<QualityProblem, string> = {
-  quiet: 'Recording too quiet (RMS below -60 dBFS).',
+  quiet: 'Recording too quiet (RMS below -85 dBFS).',
   clipped: 'Recording clipped (more than 0.1 % of samples at full scale).',
   short: 'Recording too short (less than 8 s).',
 }
