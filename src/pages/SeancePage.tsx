@@ -65,7 +65,7 @@ export default function SeancePage({ notFound = false }: SeancePageProps) {
       const { samples: x, fs } = await loadSample(entry)
       const analysis = await client.analyze(x, fs, entry.machineProfile)
       if (!aliveRef.current) return
-      app.setCurrentMachine(entry.machineProfile, 'sample')
+      app.setCurrentMachine(entry.machineProfile, 'sample', entry.simulated)
       app.setAnalysis(analysis as unknown as Analysis, baseline)
       navigate('#/diagnosis')
     } catch {
@@ -123,10 +123,10 @@ export default function SeancePage({ notFound = false }: SeancePageProps) {
           <ul className="list">
             {samples.map((s) => (
               <li key={s.file}>
+                <span className={`tag ${s.simulated ? 'tag-simulated' : 'tag-real'}`}>{s.simulated ? 'Simulated' : 'Real recording'}</span>
                 <SecondaryButton onClick={() => void runSample(s)} disabled={busy}>
                   {s.title}
                 </SecondaryButton>
-                <span className="tag">{s.simulated ? 'Simulated' : 'Real recording'}</span>
               </li>
             ))}
           </ul>

@@ -12,10 +12,12 @@ export interface AppStateValue {
   refreshMachines: () => void;
   currentMachine: MachineProfile | null;
   origin: MachineOrigin;
+  /** The sample's own simulated flag (null when not a sample). */
+  sampleSimulated: boolean | null;
   /** Set when a sample's own healthy recording was analyzed first. */
   sampleBaselineFeatures: Analysis['features'] | undefined;
   analysis: Analysis | null;
-  setCurrentMachine: (m: MachineProfile | null, origin?: MachineOrigin) => void;
+  setCurrentMachine: (m: MachineProfile | null, origin?: MachineOrigin, sampleSimulated?: boolean) => void;
   setAnalysis: (a: Analysis | null, baseline?: Analysis['features']) => void;
   engineerMode: boolean;
   setEngineerMode: (v: boolean) => void;
@@ -29,6 +31,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [machines, setMachines] = useState<StoredMachine[]>(() => listMachines());
   const [currentMachine, setMachine] = useState<MachineProfile | null>(null);
   const [origin, setOrigin] = useState<MachineOrigin>('own');
+  const [sampleSimulated, setSampleSimulated] = useState<boolean | null>(null);
   const [analysis, setAnalysisState] = useState<Analysis | null>(null);
   const [sampleBaselineFeatures, setSampleBaseline] = useState<Analysis['features'] | undefined>(undefined);
   const [engineerMode, setEngineer] = useState<boolean>(() => getEngineerMode());
@@ -36,9 +39,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const refreshMachines = useCallback(() => setMachines(listMachines()), []);
 
-  const setCurrentMachine = useCallback((m: MachineProfile | null, o: MachineOrigin = 'own') => {
+  const setCurrentMachine = useCallback((m: MachineProfile | null, o: MachineOrigin = 'own', simulated?: boolean) => {
     setMachine(m);
     setOrigin(o);
+    setSampleSimulated(o === 'sample' && simulated !== undefined ? simulated : null);
   }, []);
 
   const setAnalysis = useCallback((a: Analysis | null, baseline?: Analysis['features']) => {
@@ -57,6 +61,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       refreshMachines,
       currentMachine,
       origin,
+      sampleSimulated,
       sampleBaselineFeatures,
       analysis,
       setCurrentMachine,
@@ -70,6 +75,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       refreshMachines,
       currentMachine,
       origin,
+      sampleSimulated,
       sampleBaselineFeatures,
       analysis,
       setCurrentMachine,

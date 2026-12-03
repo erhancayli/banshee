@@ -187,17 +187,28 @@ Hard constraints for every task:
     - Root component renders the routed page inside `AppState` provider with the Menu available on every screen. Main-flow screens link to Grimoire and Ghost Lab only through the Menu and the "Read in the Grimoire" link. Make no network request other than static assets and `public/samples`.
     - _Requirements: 1.10, 16.1, 16.2, 17.13, 18.2, 19.5_
 
-  - [ ] 12.7 Write component smoke tests and the machine-card validation tests
+  - [x] 12.7 Write component smoke tests and the machine-card validation tests
     - `tests/unit/components.test.tsx` (jsdom): `EvidenceChart`, `Spectrogram` (canvas stubbed), `FindingCard`, `StepStrip`, `HealthBadge` render with representative props; the Seance and Diagnosis pages each render exactly one primary button.
     - `tests/unit/machine-card.test.ts`: rpm range 60–20 000, empty name, custom bearing rules (n < 3, d or D ≤ 0, d ≥ D), "I don't know" yields no `bearing` field.
     - _Requirements: 1.3, 2.4, 2.5, 2.6, 2.7, 10.18_
 
-- [-] 13. Checkpoint - Ensure all tests pass
+- [x] 13. Checkpoint - Ensure all tests pass
   - Run `npm run guard:golden`, `npm run typecheck` and `npm run test:full`. Confirm `git diff --name-only -- src/dsp src/ghosts tests/golden` prints nothing. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 19.1, 19.2, 19.3, 19.4_
 
-- [ ] 14. End-to-end verification with Playwright (final task)
-  - [ ] 14.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`
+- [ ] 14. Fix findings from the manual browser test
+  - [-] 14.1 Fix the bugs and polish the layout found at 390×844
+    - Samples: in `scripts/make-samples.ts` peak-normalize every simulated signal to 0.5 before encoding, then run `npm run samples`. Do not change real recordings or any titles in `samples.json`.
+    - Spirit lines: Silent → "Silent. I hear nothing wrong in this machine.", Whispering → "Shh… the machine is whispering. Keep an eye on it.", Wailing → "It's wailing. Here's why."
+    - Diagnosis tag: use the sample's own `simulated` field (simulated → "Simulated", real → "Real recording" as a mint tag); ghosts → "Simulated"; own recordings get no tag.
+    - Links: spirit mint `#6fe3c8`, underline on hover and focus (WCAG AA on the dark background).
+    - Page container: max-width 720 px, margin 0 auto, padding 0 16 px; nothing touches the screen edge. Vertical rhythm of 16–24 px between the spirit, the step strip, the primary button and each section.
+    - Sample list: no bullets (list-style none, padding 0); each sample is a left-aligned card with the tag as a small chip above the title.
+    - Raw chart x range 0 → min(max(12·speedHz, 200), 1500) Hz. Envelope chart 0 → min(4·BPFI, 900) Hz with a bearing, otherwise 0 → min(max(8·speedHz, 150), 600) Hz.
+    - Unit tests for the spirit lines, the tag choice and the chart ranges. Finish with `npm run check`, commit with `git commit -m`, then `git push`.
+    - _Requirements: 10.2, 10.3, 10.4, 10.16, 11.2, 17.5, 17.12_
+- [ ] 15. End-to-end verification with Playwright (final task)
+  - [ ] 15.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`
     - Config: viewport 390×844, a `webServer` that runs `npm run preview` against the existing `dist/` output (`url` `http://127.0.0.1:4173`, `reuseExistingServer: true`), and `testDir: 'tests/e2e'`. Keep `tests/e2e` out of the Vitest include patterns so `npm test` does not pick it up.
     - Spec: attach a `console` listener before navigation and record every message of the whole run; fail if any has level `error`.
     - Click the sample titled exactly `Outer race defect, 6205 at 1450 rpm — SIMULATED` (read the title from `public/samples/samples.json` at test time so it cannot drift) and assert the health state *Wailing* and that the first Finding_Card is `bearing-outer-race`.
@@ -206,7 +217,7 @@ Hard constraints for every task:
     - Install the Chromium browser once with `npx playwright install chromium` before the first run.
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 21.6_
 
-  - [ ] 14.2 Build and run the end-to-end check
+  - [ ] 15.2 Build and run the end-to-end check
     - Run `npm run build` (PowerShell, one command per call), then `npm run e2e`; the Playwright `webServer` starts `npm run preview` itself. Do not start a dev server. Fix any failure in the app code, never in `src/dsp`, `src/ghosts` or `tests/golden`.
     - Finish with `npm run check` and `npm run guard:golden`, then commit.
     - _Requirements: 19.2, 19.3, 19.4, 21.1, 21.2, 21.3, 21.4, 21.6_
@@ -235,7 +246,8 @@ Hard constraints for every task:
     { "id": 9, "tasks": ["12.7"] },
     { "id": 10, "tasks": ["13"] },
     { "id": 11, "tasks": ["14.1"] },
-    { "id": 12, "tasks": ["14.2"] }
+    { "id": 12, "tasks": ["15.1"] },
+    { "id": 13, "tasks": ["15.2"] }
   ]
 }
 ```

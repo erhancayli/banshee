@@ -48,12 +48,12 @@ function Shell() {
   }
 
   return (
-    <>
+    <div className="page">
       <header className="app-header">
         <Menu engineerMode={app.engineerMode} onToggleEngineer={app.setEngineerMode} />
       </header>
-      <main>{page}</main>
-    </>
+      {page}
+    </div>
   )
 }
 

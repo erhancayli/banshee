@@ -13,15 +13,10 @@ import { diagnose } from '../detectors/diagnose'
 import { bearingKinematics } from '../dsp/kinematics'
 import { getBaseline, saveBaseline } from '../storage/machines'
 import { qualityProblem } from './diagnosisQuality'
+import { HEALTH_LINE, envelopeChartRange, originTag, rawChartRange } from './diagnosisView'
 
 const DISCLAIMER =
   'BANSHEE is a screening tool, not a calibrated vibration analyzer. Confirm critical machines with a vibration specialist.'
-
-const HEALTH_LINE = {
-  Silent: 'Shh… the machine is whispering.',
-  Whispering: 'Careful… something is stirring. Keep an eye on it.',
-  Wailing: "It's wailing. Here's why.",
-} as const
 
 const HEALTH_TECH = {
   Silent: 'Health: no findings',
@@ -35,7 +30,7 @@ function fmt(n: number, digits = 1): string {
 
 export default function DiagnosisPage() {
   const app = useAppState()
-  const { analysis, currentMachine: machine, origin, engineerMode } = app
+  const { analysis, currentMachine: machine, origin, engineerMode, sampleSimulated } = app
   const [saveState, setSaveState] = useState<'idle' | 'saved' | 'failed'>('idle')
 
   const baseline = useMemo(() => {
@@ -119,7 +114,7 @@ export default function DiagnosisPage() {
     }
   }
 
-  const simulated = origin !== 'own'
+  const tag = originTag(origin, sampleSimulated)
   const cfar = analysis.features.bearing?.threshold
 
   async function onSave() {
@@ -140,7 +135,7 @@ export default function DiagnosisPage() {
       />
       <div className={health === 'Wailing' ? 'wail-glow' : undefined}>
         <HealthBadge health={health} />
-        {simulated && <span className="tag tag-simulated"> Simulated</span>}
+        {tag && <span className={`tag tag-${tag.kind}`}>{tag.text}</span>}
       </div>
       <p>
         {machine.name}
@@ -181,12 +176,12 @@ export default function DiagnosisPage() {
 
       <section aria-label="Spectrum">
         <h2>Spectrum</h2>
-        <EvidenceChart spectrum={analysis.raw} freqRangeHz={[20, 2000]} markers={rawMarkers} />
+        <EvidenceChart spectrum={analysis.raw} freqRangeHz={rawChartRange(fr)} markers={rawMarkers} axis="linear" />
       </section>
       <section aria-label="Envelope spectrum">
         <h2>Envelope spectrum</h2>
         {machine.bearing ? (
-          <EvidenceChart spectrum={analysis.env} freqRangeHz={[5, 600]} markers={envMarkers} />
+          <EvidenceChart spectrum={analysis.env} freqRangeHz={envelopeChartRange(fr, machine.bearing)} markers={envMarkers} axis="linear" />
         ) : (
           <p>No bearing set for this machine, so there is no bearing envelope to show.</p>
         )}

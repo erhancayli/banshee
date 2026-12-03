@@ -172,3 +172,38 @@ h1, h2, h3, .spirit-line {
 .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
 .field input, .field select { min-height: 48px; padding: 0 12px; font-size: 1rem; border-radius: 12px; border: 1px solid #2c3d4d; background: #0b1016; color: #ece6d8; }
 .field-error { color: #ffb4b6; margin: -6px 0 12px; }
+
+/* Page container: nothing touches the screen edge */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+.page main { display: flex; flex-direction: column; gap: 20px; padding-top: 16px; }
+.page main > * { margin-top: 0; margin-bottom: 0; }
+.page h1, .page h2 { margin: 0; }
+.page .panel h2 { margin-bottom: 12px; }
+.app-header { display: flex; justify-content: flex-end; padding-top: 12px; }
+
+/* Links: spirit mint, underline on hover/focus (AA on night) */
+a { color: #6fe3c8; text-decoration: none; }
+a:hover, a:focus, a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid #6fe3c8; outline-offset: 2px; }
+
+/* Lists and sample cards */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.list li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.list li .btn { width: 100%; justify-content: flex-start; text-align: left; }
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #0b1016;
+  border: 1px solid currentColor;
+}
+.tag-real { color: #6fe3c8; }
+.tag-simulated { color: #e8b85c; }
+.privacy, .disclaimer { margin: 0; font-size: 0.9rem; }
+section[aria-labelledby="samples-heading"] .list li { background: #0b1016; border-radius: 16px; padding: 12px; }

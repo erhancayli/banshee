@@ -13,7 +13,11 @@ export interface EvidenceChartProps {
   markers: Marker[]
   heightPx?: number
   widthPx?: number
+  /** 'linear' allows a 0 Hz lower bound; default 'log'. */
+  axis?: AxisScale
 }
+
+export type AxisScale = 'log' | 'linear'
 
 export const DB_RANGE = 70
 export const EPS = 1e-12
@@ -55,7 +59,19 @@ export function topDbOf(spectrum: Spectrum, freqRangeHz: [number, number]): numb
 }
 
 /** Log-frequency mapping to [0, widthPx]; out-of-range or invalid input is clamped. */
-export function xFor(hz: number, freqRangeHz: [number, number], widthPx: number): number {
+export function xFor(
+  hz: number,
+  freqRangeHz: [number, number],
+  widthPx: number,
+  axis: AxisScale = 'log',
+): number {
+  if (axis === 'linear') {
+    const a = Number.isFinite(freqRangeHz[0]) ? freqRangeHz[0] : 0
+    const b = Math.max(freqRangeHz[1], a + 1e-9)
+    const v = Number.isFinite(hz) ? hz : a
+    const u = (v - a) / (b - a)
+    return clamp(Number.isFinite(u) ? u : 0, 0, 1) * widthPx
+  }
   const lo = Math.max(freqRangeHz[0], EPS)
   const hi = Math.max(freqRangeHz[1], lo * (1 + 1e-9))
   const h = Number.isFinite(hz) && hz > 0 ? hz : lo
@@ -80,6 +96,7 @@ export function spectrumPoints(
   freqRangeHz: [number, number],
   widthPx: number,
   heightPx: number,
+  axis: AxisScale = 'log',
 ): PlotPoint[] {
   const [lo, hi] = freqRangeHz
   const top = topDbOf(spectrum, freqRangeHz)
@@ -87,9 +104,9 @@ export function spectrumPoints(
   const n = Math.min(spectrum.f.length, spectrum.S.length)
   for (let i = 0; i < n; i++) {
     const f = spectrum.f[i]
-    if (f >= lo && f <= hi && f > 0) {
+    if (f >= lo && f <= hi && (axis === 'linear' ? f >= 0 : f > 0)) {
       pts.push({
-        x: xFor(f, freqRangeHz, widthPx),
+        x: xFor(f, freqRangeHz, widthPx, axis),
         y: yFor(dbAt(spectrum.S[i]), top, heightPx),
       })
     }
@@ -104,6 +121,7 @@ export function markerPoint(
   marker: Marker,
   widthPx: number,
   heightPx: number,
+  axis: AxisScale = 'log',
 ): PlotPoint {
   const top = topDbOf(spectrum, freqRangeHz)
   let best = -Infinity
@@ -116,7 +134,7 @@ export function markerPoint(
     }
   }
   return {
-    x: xFor(marker.freqHz, freqRangeHz, widthPx),
+    x: xFor(marker.freqHz, freqRangeHz, widthPx, axis),
     y: yFor(Number.isFinite(best) ? best : top - DB_RANGE, top, heightPx),
   }
 }
@@ -129,10 +147,11 @@ export function EvidenceChart({
   markers,
   heightPx = 180,
   widthPx = 360,
+  axis = 'log',
 }: EvidenceChartProps) {
   const w = Math.max(widthPx - PAD.left - PAD.right, 1)
   const h = Math.max(heightPx - PAD.top - PAD.bottom, 1)
-  const pts = spectrumPoints(spectrum, freqRangeHz, w, h)
+  const pts = spectrumPoints(spectrum, freqRangeHz, w, h, axis)
   const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
 
   return (
@@ -150,7 +169,7 @@ export function EvidenceChart({
           {markers.map((m, i) => {
             const accent = m.accent ?? 'neutral'
             const color = ACCENT_COLOR[accent]
-            const p = markerPoint(spectrum, freqRangeHz, m, w, h)
+            const p = markerPoint(spectrum, freqRangeHz, m, w, h, axis)
             const anchor = p.x > w * 0.8 ? 'end' : p.x < w * 0.2 ? 'start' : 'middle'
             return (
               <g key={`${m.label}-${i}`} data-accent={accent}>

@@ -163,8 +163,19 @@ const simulated: { entry: ManifestEntry; samples: Float32Array }[] = [
   },
 ];
 
+/** Scales the signal so its peak is exactly 	arget (keeps simulated samples clear of the clipping gate). */
+function peakNormalize(samples: Float32Array, target: number): Float32Array {
+  let peak = 0;
+  for (let i = 0; i < samples.length; i++) peak = Math.max(peak, Math.abs(samples[i]));
+  if (peak === 0) return samples;
+  const g = target / peak;
+  const out = new Float32Array(samples.length);
+  for (let i = 0; i < samples.length; i++) out[i] = samples[i] * g;
+  return out;
+}
+
 for (const { entry, samples } of simulated) {
-  writeFileSync(join(OUT_DIR, entry.file), encodeWav(samples, FS));
+  writeFileSync(join(OUT_DIR, entry.file), encodeWav(peakNormalize(samples, 0.5), FS));
   console.log(`wrote ${entry.file}`);
 }
 
