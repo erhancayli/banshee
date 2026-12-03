@@ -207,8 +207,8 @@ Hard constraints for every task:
     - Raw chart x range 0 → min(max(12·speedHz, 200), 1500) Hz. Envelope chart 0 → min(4·BPFI, 900) Hz with a bearing, otherwise 0 → min(max(8·speedHz, 150), 600) Hz.
     - Unit tests for the spirit lines, the tag choice and the chart ranges. Finish with `npm run check`, commit with `git commit -m`, then `git push`.
     - _Requirements: 10.2, 10.3, 10.4, 10.16, 11.2, 17.5, 17.12_
-- [ ] 15. End-to-end verification with Playwright (final task)
-  - [ ] 15.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`
+- [x] 15. End-to-end verification with Playwright (final task)
+  - [x] 15.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`
     - Config: viewport 390×844, a `webServer` that runs `npm run preview` against the existing `dist/` output (`url` `http://127.0.0.1:4173`, `reuseExistingServer: true`), and `testDir: 'tests/e2e'`. Keep `tests/e2e` out of the Vitest include patterns so `npm test` does not pick it up.
     - Spec: attach a `console` listener before navigation and record every message of the whole run; fail if any has level `error`.
     - Click the sample titled exactly `Outer race defect, 6205 at 1450 rpm — SIMULATED` (read the title from `public/samples/samples.json` at test time so it cannot drift) and assert the health state *Wailing* and that the first Finding_Card is `bearing-outer-race`.
@@ -217,7 +217,7 @@ Hard constraints for every task:
     - Install the Chromium browser once with `npx playwright install chromium` before the first run.
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 21.6_
 
-  - [-] 15.2 Build and run the end-to-end check
+  - [x] 15.2 Build and run the end-to-end check
     - Run `npm run build` (PowerShell, one command per call), then `npm run e2e`; the Playwright `webServer` starts `npm run preview` itself. Do not start a dev server. Fix any failure in the app code, never in `src/dsp`, `src/ghosts` or `tests/golden`.
     - Finish with `npm run check` and `npm run guard:golden`, then commit.
     - _Requirements: 19.2, 19.3, 19.4, 21.1, 21.2, 21.3, 21.4, 21.6_

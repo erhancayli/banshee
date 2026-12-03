@@ -739,6 +739,11 @@
         "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796319267446
+      },
+      {
+        "executionId": "7b619e51-34bd-4f69-a839-8056176e6ab5",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796320887739
       }
     ],
     "15.2 Build and run the end-to-end check": [
@@ -751,6 +756,18 @@
         "executionId": "7b619e51-34bd-4f69-a839-8056176e6ab5",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796319676222
+      },
+      {
+        "executionId": "7b619e51-34bd-4f69-a839-8056176e6ab5",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796320739010
+      }
+    ],
+    "15. End-to-end verification with Playwright (final task)": [
+      {
+        "executionId": "7b619e51-34bd-4f69-a839-8056176e6ab5",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796320887868
       }
     ]
   }
