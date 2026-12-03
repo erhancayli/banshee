@@ -263,6 +263,11 @@
         "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796301834747
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796302508941
       }
     ],
     "8.2 Write the recorder cleanup unit test": [
@@ -270,6 +275,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069351
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796302508386
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796302928575
       }
     ],
     "9.1 Create the theme and basic components": [
@@ -277,6 +292,11 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069420
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796302929015
       }
     ],
     "9.2 Create `src/components/EvidenceChart.tsx`": [
@@ -445,6 +465,13 @@
         "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796301834210
+      }
+    ],
+    "8. Implement microphone capture": [
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796302928695
       }
     ]
   }

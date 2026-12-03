@@ -10,6 +10,7 @@ Hard constraints for every task:
 - Property tests use `numRuns: Number(process.env.PROPERTY_RUNS ?? 25)` and `seed: 42`.
 - Quality thresholds come from `src/dsp/quality.ts`; never duplicate them.
 - Named exports only, except React pages (default export).
+- Never use git commit --amend or any git command that opens an editor; always commit with git commit -m "..." (add a new commit for follow-up fixes).
 
 ## Tasks
 
@@ -94,8 +95,8 @@ Hard constraints for every task:
     - Use the sample rate reported by the parser or the decoder as `fs`.
     - _Requirements: 6.6, 7.7, 7.8, 18.2_
 
-- [ ] 8. Implement microphone capture
-  - [-] 8.1 Create `src/audio/recorder.ts` and `public/recorder-worklet.js`
+- [x] 8. Implement microphone capture
+  - [x] 8.1 Create `src/audio/recorder.ts` and `public/recorder-worklet.js`
     - `startRecording(onProgress)` follows the design sequence: create and resume the AudioContext synchronously in the tap handler, `getUserMedia` with all processing off and `channelCount: 1`, `addModule('recorder-worklet.js')` from the plain public URL, worklet → gain 0 → destination, auto-stop at 10 s, manual stop returns samples so far, `fs = ctx.sampleRate`.
     - `cleanup()` is idempotent, guards each disconnect, and skips `close()` when the state is already `closed`.
     - `public/recorder-worklet.js` is plain JS that posts each 128-sample chunk.
