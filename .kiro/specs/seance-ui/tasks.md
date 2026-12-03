@@ -222,6 +222,11 @@ Hard constraints for every task:
     - Finish with `npm run check` and `npm run guard:golden`, then commit.
     - _Requirements: 19.2, 19.3, 19.4, 21.1, 21.2, 21.3, 21.4, 21.6_
 
+- [ ] 16. Limit bearing presets to checked geometry
+  - [-] 16.1 Keep only "I don't know", the 6205 (CWRU test-rig geometry) preset and "Custom geometry…"
+    - In `src/pages/machineCardValidation.ts` remove the 6203, 6204, 6206 and 6305 presets and choices; rename the "Custom" label to "Custom geometry…". Saved machines with a removed preset geometry must still load (show them as custom geometry with their stored values).
+    - Update the machine-card tests, run `npm run check`, commit with `git commit -m`, then `git push`.
+    - _Requirements: 2.2, 2.3_
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP. The Correctness Properties 1–9 of the design map to tasks 2.2, 3.2, 5.2, 5.3, 9.3, 9.5, 4.2 (two properties) and 10.2.
@@ -247,7 +252,8 @@ Hard constraints for every task:
     { "id": 10, "tasks": ["13"] },
     { "id": 11, "tasks": ["14.1"] },
     { "id": 12, "tasks": ["15.1"] },
-    { "id": 13, "tasks": ["15.2"] }
+    { "id": 13, "tasks": ["15.2"] },
+    { "id": 14, "tasks": ["16.1"] }
   ]
 }
 ```

@@ -71,8 +71,8 @@ This feature adds the application shell, screens, audio capture, WAV parsing, th
 #### Acceptance Criteria
 
 1. THE Machine_Card_Screen SHALL provide inputs for name, type (motor, pump, fan, gearbox, other), nameplate speed in rpm, and grid frequency (50 Hz or 60 Hz).
-2. THE Machine_Card_Screen SHALL provide a bearing selector with the options "I don't know", "6205 (CWRU test-rig geometry)", "6203", "6204", "6206", "6305" and "Custom".
-3. WHEN the user selects "Custom", THE Machine_Card_Screen SHALL display numeric inputs for the ball count n, ball diameter d in mm, pitch diameter D in mm, and contact angle in degrees.
+2. THE Machine_Card_Screen SHALL provide a bearing selector with the options "I don't know", "6205 (CWRU test-rig geometry)" and "Custom geometry…". No other presets are offered until their geometry has been checked against a source.
+3. WHEN the user selects "Custom geometry…", THE Machine_Card_Screen SHALL display numeric inputs for the ball count n, ball diameter d in mm, pitch diameter D in mm, and contact angle in degrees.
 4. WHEN the user selects "I don't know", THE Machine_Card_Screen SHALL store a MachineProfile without the `bearing` field.
 5. IF the nameplate speed is not a number between 60 and 20 000 rpm, THEN THE Machine_Card_Screen SHALL display an inline message that states the allowed range and SHALL keep the save action disabled.
 6. IF the name is empty, THEN THE Machine_Card_Screen SHALL display an inline message asking for a name and SHALL keep the save action disabled.

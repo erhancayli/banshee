@@ -1,5 +1,5 @@
 ﻿import { describe, expect, it } from 'vitest'
-import { emptyForm, validateMachineCard } from '../../src/pages/machineCardValidation'
+import { BEARING_CHOICES, emptyForm, formFromProfile, validateMachineCard } from '../../src/pages/machineCardValidation'
 import type { MachineCardForm } from '../../src/pages/machineCardValidation'
 
 function form(over: Partial<MachineCardForm> = {}): MachineCardForm {
@@ -33,5 +33,35 @@ describe('machine card validation', () => {
     const r = validateMachineCard(form({ bearingChoice: 'unknown' }), 'i')
     expect(r.valid).toBe(true)
     expect(r.profile && 'bearing' in r.profile).toBe(false)
+  })
+})
+
+describe('bearing choices', () => {
+  it('offers exactly three choices', () => {
+    expect(BEARING_CHOICES.map((c) => c.label)).toEqual([
+      "I don't know",
+      '6205 (CWRU test-rig geometry)',
+      'Custom geometry…',
+    ])
+  })
+  it('loads a saved former 6204 geometry as custom with its values', () => {
+    const f = formFromProfile({
+      id: 'm',
+      name: 'Old pump',
+      type: 'pump',
+      rpmNominal: 1450,
+      lineHz: 50,
+      bearing: { n: 8, dMm: 7.94, DMm: 33.5, phiDeg: 0, label: '6204' },
+    })
+    expect(f.bearingChoice).toBe('custom')
+    expect([f.n, f.dMm, f.DMm, f.phiDeg]).toEqual(['8', '7.94', '33.5', '0'])
+    expect(validateMachineCard(f, 'm').profile?.bearing).toMatchObject({ n: 8, dMm: 7.94, DMm: 33.5, phiDeg: 0 })
+  })
+  it('maps the exact 6205 geometry to the 6205 choice', () => {
+    const f = formFromProfile({
+      id: 'm', name: 'x', type: 'motor', rpmNominal: 1450, lineHz: 50,
+      bearing: { n: 9, dMm: 7.94, DMm: 39.04, phiDeg: 0, label: '6205 (CWRU test-rig geometry)' },
+    })
+    expect(f.bearingChoice).toBe('6205')
   })
 })

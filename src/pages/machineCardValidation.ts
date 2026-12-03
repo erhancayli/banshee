@@ -1,4 +1,4 @@
-import type { Bearing, LineHz, MachineProfile } from '../types'
+﻿import type { Bearing, LineHz, MachineProfile } from '../types'
 
 export const RPM_MIN = 60
 export const RPM_MAX = 20000
@@ -6,29 +6,19 @@ export const RPM_MAX = 20000
 export const MACHINE_TYPES = ['motor', 'pump', 'fan', 'gearbox', 'other'] as const
 export type MachineType = (typeof MACHINE_TYPES)[number]
 
-export type BearingChoice = 'unknown' | '6205' | '6203' | '6204' | '6206' | '6305' | 'custom'
+export type BearingChoice = 'unknown' | '6205' | 'custom'
 
 export const BEARING_CHOICES: ReadonlyArray<{ value: BearingChoice; label: string }> = [
   { value: 'unknown', label: "I don't know" },
   { value: '6205', label: '6205 (CWRU test-rig geometry)' },
-  { value: '6203', label: '6203' },
-  { value: '6204', label: '6204' },
-  { value: '6206', label: '6206' },
-  { value: '6305', label: '6305' },
-  { value: 'custom', label: 'Custom' },
+  { value: 'custom', label: 'Custom geometry…' },
 ]
 
 /**
  * Preset geometries. 6205 is the CWRU test-rig geometry from tech.md.
- * The other four are TYPICAL catalogue values (deep-groove ball bearings, contact angle 0);
- * real bearings differ slightly between manufacturers, so treat them as typical, not exact.
  */
 export const BEARING_PRESETS: Record<Exclude<BearingChoice, 'unknown' | 'custom'>, Bearing> = {
   '6205': { n: 9, dMm: 7.94, DMm: 39.04, phiDeg: 0, label: '6205 (CWRU test-rig geometry)' },
-  '6203': { n: 8, dMm: 6.75, DMm: 28.5, phiDeg: 0, label: '6203' }, // typical values
-  '6204': { n: 8, dMm: 7.94, DMm: 33.5, phiDeg: 0, label: '6204' }, // typical values
-  '6206': { n: 9, dMm: 9.53, DMm: 46, phiDeg: 0, label: '6206' }, // typical values
-  '6305': { n: 8, dMm: 10.3, DMm: 43.5, phiDeg: 0, label: '6305' }, // typical values
 }
 
 /** Raw form values: everything the user typed stays a string until validated. */
@@ -123,10 +113,9 @@ export function validateMachineCard(f: MachineCardForm, id: string): MachineCard
 /** Pure: which preset (if any) a stored bearing corresponds to, for editing. */
 export function bearingChoiceOf(b: Bearing | undefined): BearingChoice {
   if (!b) return 'unknown'
-  for (const key of Object.keys(BEARING_PRESETS) as Array<keyof typeof BEARING_PRESETS>) {
-    const p = BEARING_PRESETS[key]
-    if (p.n === b.n && p.dMm === b.dMm && p.DMm === b.DMm && p.phiDeg === b.phiDeg && b.label !== 'Custom') return key
-  }
+  // Anything that is not exactly the 6205 geometry (including former 6203/6204/6206/6305 presets) is shown as custom.
+  const p = BEARING_PRESETS['6205']
+  if (p.n === b.n && p.dMm === b.dMm && p.DMm === b.DMm && p.phiDeg === b.phiDeg && b.label !== 'Custom') return '6205'
   return 'custom'
 }
 
