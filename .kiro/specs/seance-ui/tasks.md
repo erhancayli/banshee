@@ -106,7 +106,7 @@ Hard constraints for every task:
     - `tests/unit/recorder.test.ts`: mocked `AudioContext` and `MediaStream`; calling `cleanup()` twice does not throw; `close` is skipped when the state is `closed`; `getUserMedia` constraints are as required.
     - _Requirements: 20.7, 4.2, 4.10_
 
-- [ ] 9. Build shared components
+- [x] 9. Build shared components
   - [x] 9.1 Create the theme and basic components
     - `src/styles/theme.css` (serif stack Palatino/Georgia for headings and Spirit lines, system sans body, pill buttons with min-height 48 px, glow panels, 390 px layout without horizontal scroll, `prefers-reduced-motion` disables float/pulse/wail animations).
     - `src/components/`: `Spirit.tsx` (original SVG with two eyes and flowing tail, float when idle, red fast pulse when wailing), `SpiritLine.tsx`, `StepStrip.tsx` ("1 · choose", "2 · listen", "3 · verdict"), `HealthBadge.tsx` (text, icon, color), `PrimaryButton.tsx`, `QualityMessage.tsx` (three mischievous messages, "Try again" button), `Menu.tsx` (Grimoire, Ghost Lab, Engineer mode toggle, home).
@@ -131,12 +131,12 @@ Hard constraints for every task:
     - `tests/properties/spectrogram-brightness.property.test.ts`: **Property 8: Spectrogram brightness mapping is bounded**.
     - **Validates: Requirements 5.7**
 
-  - [-] 9.6 Create `src/components/FindingCard.tsx`
+  - [x] 9.6 Create `src/components/FindingCard.tsx`
     - Fault name, explanation, confidence bar with numeric percentage, recommended action, "Read in the Grimoire" link to `#/grimoire/<faultId>`. In Engineer mode add score, threshold and every evidence frequency with its prominence in dB.
     - _Requirements: 10.8, 12.2_
 
 - [ ] 10. Implement the Grimoire screen
-  - [ ] 10.1 Create `src/grimoire/loadPages.ts` and `src/pages/GrimoirePage.tsx`
+  - [-] 10.1 Create `src/grimoire/loadPages.ts` and `src/pages/GrimoirePage.tsx`
     - Load with `import.meta.glob('/grimoire/*.md', { query: '?raw', import: 'default', eager: true })`, skip `_TEMPLATE.md`, parse frontmatter in try/catch (malformed frontmatter shows the body only), render the four sections as React text nodes (no `dangerouslySetInnerHTML`).
     - List pages by title; open the page whose id matches the route parameter. Default export for the page.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7_
