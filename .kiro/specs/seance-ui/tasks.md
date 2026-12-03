@@ -10,7 +10,7 @@ Hard constraints for every task:
 - Property tests use `numRuns: Number(process.env.PROPERTY_RUNS ?? 25)` and `seed: 42`.
 - Quality thresholds come from `src/dsp/quality.ts`; never duplicate them.
 - Named exports only, except React pages (default export).
-- Never use git commit --amend or any git command that opens an editor; always commit with git commit -m "..." (add a new commit for follow-up fixes).
+- Never use git commit --amend or any git command that opens an editor; always use git commit -m "...". Task-status updates in tasks.md go into the next normal commit.
 
 ## Tasks
 
@@ -135,55 +135,55 @@ Hard constraints for every task:
     - Fault name, explanation, confidence bar with numeric percentage, recommended action, "Read in the Grimoire" link to `#/grimoire/<faultId>`. In Engineer mode add score, threshold and every evidence frequency with its prominence in dB.
     - _Requirements: 10.8, 12.2_
 
-- [ ] 10. Implement the Grimoire screen
-  - [-] 10.1 Create `src/grimoire/loadPages.ts` and `src/pages/GrimoirePage.tsx`
+- [x] 10. Implement the Grimoire screen
+  - [x] 10.1 Create `src/grimoire/loadPages.ts` and `src/pages/GrimoirePage.tsx`
     - Load with `import.meta.glob('/grimoire/*.md', { query: '?raw', import: 'default', eager: true })`, skip `_TEMPLATE.md`, parse frontmatter in try/catch (malformed frontmatter shows the body only), render the four sections as React text nodes (no `dangerouslySetInnerHTML`).
     - List pages by title; open the page whose id matches the route parameter. Default export for the page.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7_
 
-  - [ ] 10.2 Write the markup-safety property and unit tests
+  - [x] 10.2 Write the markup-safety property and unit tests
     - `tests/properties/grimoire-literal-text.property.test.ts`: **Property 9: Grimoire renders markup as literal text**.
     - `tests/unit/grimoire.test.tsx`: a body containing `<script>alert(1)</script>` creates no script element (jsdom, `@testing-library/react`); malformed frontmatter does not crash.
     - **Validates: Requirements 14.4, 14.8**
     - _Requirements: 20.6_
 
-- [ ] 11. Implement the Ghost Lab
-  - [ ] 11.1 Create `src/ghostlab/mapping.ts` and `src/pages/GhostLabPage.tsx`
+- [x] 11. Implement the Ghost Lab
+  - [x] 11.1 Create `src/ghostlab/mapping.ts` and `src/pages/GhostLabPage.tsx`
     - Before writing the mapping, read the option types in `src/ghosts/*.ts` and pass only the options each recipe supports; do not edit `src/ghosts/`. Clamp rpm to 600–2900 and SNR to −10…10; map severity to recipe options inside this UI file only. Use a fixed per-fault seed so the same inputs give the same signal.
     - Page: choose fault (one per registry entry), rpm, SNR, severity; on tap create the AudioContext inside the handler, play the ghost, then run the diagnosis as a Sample-like machine labelled "Simulated" with no baseline note and no "Save as healthy fingerprint" button.
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7_
 
-  - [ ] 11.2 Write unit tests for the Ghost Lab mapping
+  - [x] 11.2 Write unit tests for the Ghost Lab mapping
     - `tests/unit/ghostlab-mapping.test.ts`: clamping at the bounds, determinism for equal inputs, only supported options present per fault.
     - _Requirements: 15.4, 15.5, 15.6_
 
-- [ ] 12. Build the main-flow screens and wire the app
-  - [ ] 12.1 Create `src/app/router.ts` and `src/app/AppState.tsx`
+- [x] 12. Build the main-flow screens and wire the app
+  - [x] 12.1 Create `src/app/router.ts` and `src/app/AppState.tsx`
     - Hash router hook (`#/`, `#/machine/new`, `#/machine/:id`, `#/listen/:machineId`, `#/diagnosis`, `#/grimoire`, `#/grimoire/:id`, `#/ghost-lab`); unknown routes render the home screen with a "page not found" Spirit line; browser back works through hash history.
     - React context (no state library) holding the current machine, the last `Analysis`, the machine origin (own / sample / ghost), and engineer mode backed by `settings.ts`. `#/diagnosis` without a result redirects to `#/`.
     - _Requirements: 16.3, 16.4, 12.1, 12.7, 19.5_
 
-  - [ ] 12.2 Create `src/pages/SeancePage.tsx`
+  - [x] 12.2 Create `src/pages/SeancePage.tsx`
     - Spirit line, Step_Strip, exactly one primary button "Listen to a machine" (opens the machine card), saved machines list, privacy text, and the "No machine nearby? Try a sample" section from `samples.json` (omit baseline entries, tag "Real recording" or "Simulated", show titles exactly as written). Selecting a sample loads it, runs the full analysis (baseline first when present) and opens the Diagnosis screen. If `samples.json` fails to load, hide the list and show a message.
     - Show a banner when saving is unavailable.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 3.3, 18.5, 21.5_
 
-  - [ ] 12.3 Create `src/pages/MachineCardPage.tsx`
+  - [x] 12.3 Create `src/pages/MachineCardPage.tsx`
     - Inputs for name, type, nameplate rpm, grid frequency; bearing selector with "I don't know", "6205 (CWRU test-rig geometry)", "6203", "6204", "6206", "6305", "Custom" (custom shows n, d, D, contact angle). Put the validation and preset table in a small pure helper in the same folder so it can be unit tested. Inline messages disable save. Save, edit and confirmed delete (also removes the baseline); after save open the Listen screen.
     - Use the 6205 preset values from tech.md (n = 9, d = 7.94 mm, D = 39.04 mm, φ = 0); look up standard geometries for the other presets and mark them as typical values.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.10, 2.11_
 
-  - [ ] 12.4 Create `src/pages/ListenPage.tsx`
+  - [x] 12.4 Create `src/pages/ListenPage.tsx`
     - Spirit line "Hold me against the machine. I'm listening…", placement tips, Spectrogram, progress bar with elapsed-seconds text, one primary record/stop button, secondary file upload. `startRecording` is called directly in the click handler; cleanup runs on unmount. On finish show "Shh… let me think." and call the `AnalysisClient`. Microphone denied or `getUserMedia` missing shows the "I can't hear without ears…" message with upload and sample buttons; undecodable file shows the error message with "Try again". Worker errors show "analysis failed" with "Try again".
     - _Requirements: 4.11, 4.12, 4.13, 5.1, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 8.8_
 
-  - [ ] 12.5 Create `src/pages/DiagnosisPage.tsx`
+  - [x] 12.5 Create `src/pages/DiagnosisPage.tsx`
     - Title "The Banshee speaks"; quality problems (order: too short, clipped, too quiet, using `Analysis.quality` and `src/dsp/quality.ts` constants) replace the verdict with `QualityMessage` and "Try again" returning to the Listen screen. Otherwise show the health badge, Spirit line per state, measured speed in rpm with confidence (and nameplate note when low), Finding_Cards (primary list, then "Also possible" from `alsoPossible`), notes, the two Evidence_Charts (raw with 1×/2×/3× markers; envelope with BPFO/BPFI and evidence markers, replaced by a message when the machine has no bearing), the screening-tool disclaimer, the "Simulated" label, the visual wail animation (no sound unless enabled), "Save as healthy fingerprint" for own machines only, an Engineer-mode toggle, and exactly one primary button.
     - Engineer mode adds envelope band, kurtosis, CFAR threshold, quality numbers and the shaft-order table (L and P per k).
     - Discard the result if the screen is left during analysis.
     - _Requirements: 8.9, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14, 10.15, 10.16, 10.17, 10.18, 12.1, 12.2, 12.3, 12.4, 12.5, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 18.3, 18.4_
 
-  - [ ] 12.6 Create `src/app/App.tsx` and wire `src/main.tsx`
+  - [x] 12.6 Create `src/app/App.tsx` and wire `src/main.tsx`
     - Root component renders the routed page inside `AppState` provider with the Menu available on every screen. Main-flow screens link to Grimoire and Ghost Lab only through the Menu and the "Read in the Grimoire" link. Make no network request other than static assets and `public/samples`.
     - _Requirements: 1.10, 16.1, 16.2, 17.13, 18.2, 19.5_
 
@@ -192,7 +192,7 @@ Hard constraints for every task:
     - `tests/unit/machine-card.test.ts`: rpm range 60–20 000, empty name, custom bearing rules (n < 3, d or D ≤ 0, d ≥ D), "I don't know" yields no `bearing` field.
     - _Requirements: 1.3, 2.4, 2.5, 2.6, 2.7, 10.18_
 
-- [ ] 13. Checkpoint - Ensure all tests pass
+- [-] 13. Checkpoint - Ensure all tests pass
   - Run `npm run guard:golden`, `npm run typecheck` and `npm run test:full`. Confirm `git diff --name-only -- src/dsp src/ghosts tests/golden` prints nothing. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 19.1, 19.2, 19.3, 19.4_
 

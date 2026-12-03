@@ -417,6 +417,16 @@
         "executionId": "b76fb9d5-8a67-498b-b5cd-224fb083a227",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796307019946
+      },
+      {
+        "executionId": "b76fb9d5-8a67-498b-b5cd-224fb083a227",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307423710
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307978907
       }
     ],
     "10.2 Write the markup-safety property and unit tests": [
@@ -424,6 +434,21 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069995
+      },
+      {
+        "executionId": "b76fb9d5-8a67-498b-b5cd-224fb083a227",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307424021
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307671143
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307977798
       }
     ],
     "11.1 Create `src/ghostlab/mapping.ts` and `src/pages/GhostLabPage.tsx`": [
@@ -431,6 +456,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070065
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307979413
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796308979322
       }
     ],
     "11.2 Write unit tests for the Ghost Lab mapping": [
@@ -438,6 +473,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070128
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796308979795
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796310169483
       }
     ],
     "12.1 Create `src/app/router.ts` and `src/app/AppState.tsx`": [
@@ -445,6 +490,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070194
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796310170131
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796310692432
       }
     ],
     "12.2 Create `src/pages/SeancePage.tsx`": [
@@ -452,6 +507,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070253
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796310692823
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796311070825
       }
     ],
     "12.3 Create `src/pages/MachineCardPage.tsx`": [
@@ -459,6 +524,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070322
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796311071436
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796311753600
       }
     ],
     "12.4 Create `src/pages/ListenPage.tsx`": [
@@ -466,6 +541,11 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070386
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796311753739
       }
     ],
     "12.5 Create `src/pages/DiagnosisPage.tsx`": [
@@ -473,6 +553,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070454
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796313043526
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796314461487
       }
     ],
     "12.6 Create `src/app/App.tsx` and wire `src/main.tsx`": [
@@ -480,6 +570,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070529
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796314461674
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796314986695
       }
     ],
     "12.7 Write component smoke tests and the machine-card validation tests": [
@@ -487,6 +587,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070598
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796314987266
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796315883564
       }
     ],
     "13. Checkpoint - Ensure all tests pass": [
@@ -494,6 +604,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290070671
+      },
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796315884169
+      },
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796316109594
       }
     ],
     "14.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`": [
@@ -557,6 +677,27 @@
         "executionId": "b76fb9d5-8a67-498b-b5cd-224fb083a227",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796307019388
+      }
+    ],
+    "10. Implement the Grimoire screen": [
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796307979103
+      }
+    ],
+    "11. Implement the Ghost Lab": [
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796310169698
+      }
+    ],
+    "12. Build the main-flow screens and wire the app": [
+      {
+        "executionId": "b1bf541a-8e4e-4e24-8a58-d98df701f4d8",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796315883779
       }
     ]
   }
