@@ -12,7 +12,9 @@
     "check": "npm run guard:golden && npm run typecheck && npm run test",
     "samples": "tsx scripts/make-samples.ts",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "e2e": "playwright test --config playwright.config.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,11 +22,15 @@
     "vite": "^5.4.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.5.4",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "fast-check": "^3.22.0",
+    "jsdom": "^31.0.1",
     "tsx": "^4.19.0",
     "typescript": "^5.5.4",
     "vitest": "^2.0.5"
