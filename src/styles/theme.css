@@ -167,3 +167,8 @@ h1, h2, h3, .spirit-line {
   .spirit-idle, .spirit-wailing, .wail-ring { animation: none !important; }
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Machine card form */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field input, .field select { min-height: 48px; padding: 0 12px; font-size: 1rem; border-radius: 12px; border: 1px solid #2c3d4d; background: #0b1016; color: #ece6d8; }
+.field-error { color: #ffb4b6; margin: -6px 0 12px; }
