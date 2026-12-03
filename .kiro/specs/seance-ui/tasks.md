@@ -46,14 +46,14 @@ Hard constraints for every task:
     - **Validates: Requirements 8.4, 8.5, 8.6**
     - _Requirements: 20.4_
 
-- [ ] 4. Implement persistence
+- [x] 4. Implement persistence
   - [x] 4.1 Create `src/storage/storage.ts`, `src/storage/machines.ts` and `src/storage/settings.ts`
     - `storage.ts`: `getJSON(key, default)`, `setJSON(key, value): boolean`, `remove(key): boolean`; every localStorage access in try/catch, corrupt JSON returns the default.
     - `machines.ts`: `StoredMachine` CRUD on key `banshee:machines` (profile plus optional `Features` baseline only; no audio, no full spectra); deleting a machine removes its baseline.
     - `settings.ts`: engineer-mode get/set on key `banshee:engineerMode`.
     - _Requirements: 2.8, 2.11, 3.1, 3.2, 3.4, 3.5, 12.7_
 
-  - [-] 4.2 Write property and unit tests for storage
+  - [x] 4.2 Write property and unit tests for storage
     - `tests/properties/machine-storage-roundtrip.property.test.ts`: **Property 6: Machine profile storage round trip** (custom bearing and no bearing).
     - `tests/properties/storage-never-throws.property.test.ts`: **Property 7: Storage never throws** with a throwing localStorage mock.
     - `tests/unit/storage.test.ts`: throwing localStorage, corrupt JSON, MachineProfile round trip, baseline delete.
@@ -61,21 +61,21 @@ Hard constraints for every task:
     - _Requirements: 20.5_
 
 - [ ] 5. Implement `diagnose()`
-  - [~] 5.1 Create `src/detectors/diagnose.ts`
+  - [x] 5.1 Create `src/detectors/diagnose.ts`
     - Export `Diagnosis` and `diagnose(a, m, baseline, { isSample })`; run every registry detector, order with the existing `rankFindings`, derive the health state (alarm → Wailing; bearing with confidence ≥ 0.5 → Wailing; any finding → Whispering; else Silent).
     - Add the notes: missing fingerprint (own machine only), low speed confidence, 2× on mains hum (`nearHumLine` from `src/dsp/shaft-rules.ts`), and overall level change greater than 6 dB (reuse helpers from `shaft-rules.ts`, no new threshold constants).
     - Pure: import only from `../types`, `./registry`, `./rank` and `../dsp/shaft-rules`; no DOM, React or Worker API.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.14_
 
-  - [~] 5.2 Write property test for determinism
+  - [x] 5.2 Write property test for determinism
     - `tests/properties/diagnose-determinism.property.test.ts`: **Property 3: Diagnose determinism**. Use generators wide enough to include empty `orders` and a missing `bearing`.
     - **Validates: Requirements 9.12**
 
-  - [~] 5.3 Write property test for monotonicity
+  - [x] 5.3 Write property test for monotonicity
     - `tests/properties/diagnose-monotonicity.property.test.ts`: **Property 4: Diagnose health-state monotonicity** (adding a finding never lowers Silent < Whispering < Wailing).
     - **Validates: Requirements 9.13**
 
-  - [~] 5.4 Write unit tests for `diagnose()`
+  - [-] 5.4 Write unit tests for `diagnose()`
     - `tests/unit/diagnose.test.ts`: Silent/Whispering/Wailing mapping, the bearing-confidence rule overriding `severity`, each note of Requirement 9, and a check that the file imports no DOM, React or Worker API.
     - _Requirements: 20.3, 9.14_
 

@@ -57,7 +57,7 @@ export function diagnose(
   const notes: DiagnosisNote[] = [];
   if (!baseline && !opts.isSample) {
     notes.push({
-      text: 'No healthy fingerprint saved yet. Save one while the machine is healthy so shaft faults can be judged.',
+      text: 'No healthy fingerprint yet. Save one so I can judge shaft faults.',
     });
   }
   if (a.speedConfidence === 'low') {
