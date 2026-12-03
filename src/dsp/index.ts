@@ -13,3 +13,4 @@ export { cfarThreshold } from './cfar';
 export { shaftOrderFeatures } from './orders';
 export { qualityGates } from './quality';
 export { analyze } from './analyze';
+export { bearingSeverity } from './bearing-severity';

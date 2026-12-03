@@ -1,4 +1,8 @@
 import type { Detector, MachineProfile, Features } from '../types';
+import { bearingOuterRace } from './bearing-outer-race';
+import { makeBearingOuterRace } from '../ghosts/bearing-outer-race';
+import { bearingInnerRace } from './bearing-inner-race';
+import { makeBearingInnerRace } from '../ghosts/bearing-inner-race';
 
 export interface RegistryEntry {
   detector: Detector;
@@ -6,4 +10,24 @@ export interface RegistryEntry {
   profile: MachineProfile;
 }
 
-export const registry: RegistryEntry[] = [];
+const PROFILE_6205_1450: MachineProfile = {
+  id: 'motor-6205-1450',
+  name: '6205 motor',
+  type: 'motor',
+  rpmNominal: 1450,
+  lineHz: 50,
+  bearing: { n: 9, dMm: 7.94, DMm: 39.04, phiDeg: 0, label: '6205 (CWRU test-rig geometry)' },
+};
+
+export const registry: RegistryEntry[] = [
+  {
+    detector: bearingOuterRace,
+    ghost: (seed, options) => makeBearingOuterRace(PROFILE_6205_1450, seed, options),
+    profile: PROFILE_6205_1450,
+  },
+  {
+    detector: bearingInnerRace,
+    ghost: (seed, options) => makeBearingInnerRace(PROFILE_6205_1450, seed, options),
+    profile: PROFILE_6205_1450,
+  },
+];
