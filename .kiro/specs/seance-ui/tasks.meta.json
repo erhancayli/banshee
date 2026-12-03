@@ -715,6 +715,42 @@
         "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796317873523
+      },
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796318679116
+      }
+    ],
+    "14. Fix findings from the manual browser test": [
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796318679245
+      }
+    ],
+    "15.1 Create `playwright.config.ts` and `tests/e2e/seance.spec.ts`": [
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796318863515
+      },
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796319267446
+      }
+    ],
+    "15.2 Build and run the end-to-end check": [
+      {
+        "executionId": "0e980ef4-db9b-4164-9f0b-2deac80f6b35",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796319267953
+      },
+      {
+        "executionId": "7b619e51-34bd-4f69-a839-8056176e6ab5",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796319676222
       }
     ]
   }
