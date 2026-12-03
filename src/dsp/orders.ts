@@ -17,7 +17,7 @@ const ORDER_KEYS: number[] = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10];
  *   promDb  = prom(raw.f, raw.S, k*fr)
  *
  * Uses the UNMASKED raw spectrum throughout.
- * Returns -Infinity levelDb when no bin falls in the window (degenerate case).
+ * Returns a finite -200 dB levelDb (JSON-safe) when no bin falls in the window (degenerate case).
  */
 export function shaftOrderFeatures(raw: Spectrum, fr: number): OrderFeature[] {
   const { f, S, df } = raw;
@@ -36,7 +36,7 @@ export function shaftOrderFeatures(raw: Spectrum, fr: number): OrderFeature[] {
       }
     }
 
-    const levelDb = peak > 0 ? 20 * Math.log10(peak) : -Infinity;
+    const levelDb = peak > 0 ? 20 * Math.log10(peak) : -200;
     const promDb = prom(f, S, f0);
 
     result.push({ k, levelDb, promDb });

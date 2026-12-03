@@ -130,7 +130,7 @@ export function estimateSpeed(
     // Skip if either neighbour is NaN
     if (isNaN(vPrev) || isNaN(vNext)) continue;
 
-    // Skip if not a strict local maximum
+    // Skip if not a local maximum (S[j] >= both neighbours, as in tech.md)
     if (!(masked[j] >= vPrev && masked[j] >= vNext)) continue;
 
     // Compute prominence; skip if < 10 dB
@@ -145,7 +145,7 @@ export function estimateSpeed(
     const den = a - 2 * b + c;
 
     // Skip if parabola is not concave (den must be < 0)
-    if (den >= 0) continue;
+    if (!(den < 0)) continue;
 
     const delta = Math.max(-0.5, Math.min(0.5, (0.5 * (a - c)) / den));
     const est = (f[j] + delta * df) / k;

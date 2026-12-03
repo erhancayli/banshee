@@ -55,10 +55,13 @@ function kurtosisOfCentered(v: Float64Array): number {
  * 5. Return welch(envelope - mean(envelope), fs) with band and kurtosis metadata.
  */
 export function envelopeSpectrum(
-  x: Float64Array,
+  x: Float32Array | Float64Array,
   fs: number,
 ): Spectrum & { band: [number, number]; kurtosis: number } {
   const xLen = x.length;
+  if (xLen === 0) {
+    return { f: new Float64Array(0), S: new Float64Array(0), df: 0, band: [0, 0], kurtosis: 0 };
+  }
   const N_zp = nextPow2(xLen);
 
   // --- Step 1: Compute forward FFT once on zero-padded signal ---
@@ -88,8 +91,9 @@ export function envelopeSpectrum(
   let bestKurtosis = -Infinity;
   let bestBandIdx = 0;
 
-  // We'll store the analytic signals to avoid recomputing the best one
-  const analyticSignals: Array<{ re: Float64Array; im: Float64Array }> = [];
+  // Keep only the best band's analytic signal (copied) to bound memory.
+  let bestRe = new Float64Array(0);
+  let bestIm = new Float64Array(0);
 
   const half = N_zp / 2;
 
@@ -132,8 +136,6 @@ export function envelopeSpectrum(
     const aReTrimmed = aRe.subarray(0, xLen);
     const aImTrimmed = aIm.subarray(0, xLen);
 
-    // Store the analytic signal for potential reuse
-    analyticSignals.push({ re: aReTrimmed, im: aImTrimmed });
 
     // Kurtosis on centered real part of the analytic signal
     const v = aReTrimmed;
@@ -149,17 +151,18 @@ export function envelopeSpectrum(
     if (kurt > bestKurtosis) {
       bestKurtosis = kurt;
       bestBandIdx = bandIdx;
+      bestRe = aReTrimmed.slice();
+      bestIm = aImTrimmed.slice();
     }
   }
 
   // --- Step 4: Compute envelope from best band ---
-  const bestAnalytic = analyticSignals[bestBandIdx];
   const bestBand = keptBands[bestBandIdx];
 
   const e = new Float64Array(xLen);
   for (let i = 0; i < xLen; i++) {
-    const re = bestAnalytic.re[i];
-    const im = bestAnalytic.im[i];
+    const re = bestRe[i];
+    const im = bestIm[i];
     e[i] = Math.sqrt(re * re + im * im);
   }
 

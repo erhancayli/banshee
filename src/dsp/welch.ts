@@ -15,7 +15,7 @@ import type { Spectrum } from '../types';
  * - Returns S = sqrt(mean power per bin) and f = k * fs / nper.
  * - Output arrays have length nper/2 + 1 (DC through Nyquist).
  */
-export function welch(x: Float64Array, fs: number): Spectrum {
+export function welch(x: Float32Array | Float64Array, fs: number): Spectrum {
   const nper = nextPow2(Math.round(fs * 1.0));
   const hop = nper / 2;
   const nOut = nper / 2 + 1;

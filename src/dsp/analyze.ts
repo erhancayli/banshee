@@ -37,7 +37,7 @@ import { searchScore } from './prominence';
  * @returns       Complete Analysis object; never throws.
  */
 export function analyze(
-  x: Float64Array,
+  x: Float32Array | Float64Array,
   fs: number,
   profile: MachineProfile,
 ): Analysis {
@@ -50,7 +50,7 @@ export function analyze(
   for (let i = 0; i < x.length; i++) xDc[i] = x[i] - mean;
 
   // 2. Quality gates
-  const quality = qualityGates(xDc, fs);
+  const quality = qualityGates(x, fs);
 
   // 3. Welch amplitude spectrum (unmasked — used by all downstream steps except speed)
   const raw = welch(xDc, fs);

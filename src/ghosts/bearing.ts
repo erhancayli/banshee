@@ -10,7 +10,7 @@
  * PRNG usage:
  *   - Seed `seed`   → mulberry32(seed)   → passed to makeHealthy (noiseless) for the
  *     background (healthy) signal; this consumes φ1, φ2 from the sequence.
- *   - Seed `seed+1` → mulberry32(seed+1) → used for jitter and noise in the impact train.
+ *   - Mixed seed `(seed ^ 0x9e3779b9) >>> 0` → mulberry32(seed+1) → used for jitter and noise in the impact train.
  */
 
 import type { MachineProfile } from '../types';
@@ -45,11 +45,12 @@ export function makeBearingFault(
   });
 
   // 2. Bearing fault frequency
-  const kin = bearingKinematics(profile.bearing!, fr);
+  if (!profile.bearing) throw new Error('makeBearingFault requires profile.bearing');
+  const kin = bearingKinematics(profile.bearing, fr);
   const fFault = faultType === 'BPFO' ? kin.BPFO : kin.BPFI;
 
   // 3. Impact train — separate PRNG
-  const impactPrng = mulberry32(seed + 1);
+  const impactPrng = mulberry32((seed ^ 0x9e3779b9) >>> 0);
   const ringLen = Math.round(0.01 * fs); // 10 ms
   const zeta = 0.05;
   const impacts = new Float32Array(N);
