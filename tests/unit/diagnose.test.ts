@@ -26,9 +26,9 @@ function features(o: OrderFeature[], speedHz = 24.17, bearing?: Features['bearin
 
 function analysis(
   f: Features,
-  opts: { speedConfidence?: 'high' | 'low'; outerScore?: number } = {},
+  opts: { speedConfidence?: 'high' | 'low'; outerScore?: number; df?: number } = {},
 ): Analysis {
-  const spec = { f: Float64Array.from([0, 1, 2, 3]), S: Float64Array.from([0.1, 0.1, 0.1, 0.1]), df: 1 };
+  const spec = { f: Float64Array.from([0, 1, 2, 3]), S: Float64Array.from([0.1, 0.1, 0.1, 0.1]), df: opts.df ?? 1 };
   return {
     fs: 48000,
     raw: spec,
@@ -147,6 +147,13 @@ describe('diagnose notes (Requirement 9)', () => {
     expect(d.notes.some((n) => /mains hum/i.test(n.text))).toBe(true);
     const off = diagnose(analysis(BASE), machine, BASE, { isSample: false });
     expect(off.notes.some((n) => /mains hum/i.test(n.text))).toBe(false);
+
+    // Tolerance is 1.5 bins of raw.df: 2x = 101.2 Hz is 1.2 Hz from the 100 Hz line.
+    const near = features(orders(-30, -40), 50.6);
+    const wide = diagnose(analysis(near, { df: 1 }), machine, BASE, { isSample: false });
+    expect(wide.notes.some((n) => /mains hum/i.test(n.text))).toBe(true);
+    const fine = diagnose(analysis(near, { df: 0.5 }), machine, BASE, { isSample: false });
+    expect(fine.notes.some((n) => /mains hum/i.test(n.text))).toBe(false);
   });
 
   it('9.11 adds the level-change note when all tonal orders moved together by more than 6 dB', () => {

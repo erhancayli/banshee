@@ -65,7 +65,7 @@ export function diagnose(
       text: 'Speed confidence is low: the nameplate speed was used instead of a measured one.',
     });
   }
-  if (nearHumLine(2 * a.speedHz, m.lineHz)) {
+  if (nearHumLine(2 * a.speedHz, m.lineHz, 1.5 * a.raw.df)) {
     notes.push({
       text: '2× the shaft speed sits on the mains hum line, so the 2× reading is unreliable.',
     });
