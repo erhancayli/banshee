@@ -1,5 +1,14 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "5.2 Write property test for determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796295982188
+    },
+    "5.3 Write property test for monotonicity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796296913578
+    }
+  },
   "executionHistory": {
     "1. Set up the app shell, tooling and scripts": [
       {
@@ -113,6 +122,11 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796294911078
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796295287788
       }
     ],
     "5.1 Create `src/detectors/diagnose.ts`": [
@@ -120,6 +134,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290068828
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796295288197
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796295635172
       }
     ],
     "5.2 Write property test for determinism": [
@@ -127,6 +151,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290068896
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796295635675
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796296002662
       }
     ],
     "5.3 Write property test for monotonicity": [
@@ -134,6 +168,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290068963
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796296003169
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796296938402
       }
     ],
     "5.4 Write unit tests for `diagnose()`": [
@@ -141,6 +185,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069030
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796296937959
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796297320965
       }
     ],
     "6. Checkpoint - Ensure all tests pass": [
@@ -148,6 +202,21 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069088
+      },
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796297471485
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796299035286
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796300018894
       }
     ],
     "7.1 Create `src/workers/analyze.worker.ts` and `src/workers/client.ts`": [
@@ -155,6 +224,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069154
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796300149812
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796300527399
       }
     ],
     "7.2 Create `src/audio/loader.ts`": [
@@ -162,6 +241,16 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069229
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796300528014
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796301834054
       }
     ],
     "8.1 Create `src/audio/recorder.ts` and `public/recorder-worklet.js`": [
@@ -169,6 +258,11 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796290069285
+      },
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796301834747
       }
     ],
     "8.2 Write the recorder cleanup unit test": [
@@ -330,6 +424,27 @@
         "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
         "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
         "timestamp": 1796294217504
+      }
+    ],
+    "4. Implement persistence": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796295287876
+      }
+    ],
+    "5. Implement `diagnose()`": [
+      {
+        "executionId": "b9086e6d-29f5-4042-89ad-7d89b43f9c65",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796297321126
+      }
+    ],
+    "7. Implement analysis worker and audio loading": [
+      {
+        "executionId": "f5b61dd1-3d60-413f-bb17-0288baa8d50a",
+        "chatSessionId": "sess_1ceeb6f4-7742-46a2-9d38-18ffebe8ad67",
+        "timestamp": 1796301834210
       }
     ]
   }
