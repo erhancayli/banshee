@@ -26,6 +26,8 @@ export function healthOf(findings: Finding[]): HealthState {
   return 'Silent';
 }
 
+export const ROTOR_NORMAL_PATTERN_NOTE =
+  'If this machine is healthy, this may be its own normal once-per-revolution pattern: save a healthy fingerprint and listen again.';
 const LEVEL_CHANGE_DB = 6;
 
 function overallLevelChanged(a: Analysis, baseline: Features): boolean {
@@ -72,6 +74,9 @@ export function diagnose(
   }
   if (baseline && found.length === 0 && overallLevelChanged(a, baseline)) {
     notes.push({ text: 'Overall level changed. Check phone placement.' });
+  }
+  if (!baseline && found.some((f) => f.faultId === 'rotor-blade-defect')) {
+    notes.push({ text: ROTOR_NORMAL_PATTERN_NOTE });
   }
   return { findings, health, notes };
 }

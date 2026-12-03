@@ -4,24 +4,27 @@
  *
  * Searches g in [0.3*fr, 1.15*fr] (fr = nameplate speed) for a once-per-revolution comb on the
  * envelope spectrum (see dsp/rotor-comb). Works without a baseline. If the baseline already
- * shows the same comb (its g* within 3 % of ours) the detector stays silent; baselines without
- * envelope-comb data skip that check.
+ * fired at g_b, g in [0.85*g_b, 1.15*g_b] is excluded from the search (the machine's own
+ * pattern, e.g. two fans at slightly different speeds); a pattern elsewhere is still found.
+ * Baselines without envelope-comb data skip that exclusion.
  */
 import type { Analysis, Detector, Evidence, Features, Finding, MachineProfile } from '../types';
-import { COMB_HARMONICS, COMB_MIN, ODD_ALARM_DB, rotorCombSearch } from '../dsp/rotor-comb';
-
-const BASELINE_G_TOLERANCE = 0.03;
+import { COMB_HARMONICS, COMB_MIN, EXCLUDE_FRACTION, ODD_ALARM_DB, rotorCombSearch } from '../dsp/rotor-comb';
 const CONFIDENCE_SPAN = 60;
 
 export const rotorBladeDefect: Detector = {
   id: 'rotor-blade-defect',
   family: 'flow',
   detect(a: Analysis, m: MachineProfile, baseline?: Features): Finding | null {
-    const res = rotorCombSearch(a.env, m.rpmNominal / 60);
-    if (!res || !res.fires) return null;
-
+    // The machine's own pattern (baseline fired at g_b) is left out of the search, so a new
+    // pattern at a different g is still found. Baselines without envelope-comb data skip this.
     const bc = baseline?.rotorComb;
-    if (bc && bc.fires && Math.abs(bc.g - res.g) <= BASELINE_G_TOLERANCE * res.g) return null;
+    const exclude =
+      bc && bc.fires && bc.g > 0
+        ? ([(1 - EXCLUDE_FRACTION) * bc.g, (1 + EXCLUDE_FRACTION) * bc.g] as const)
+        : undefined;
+    const res = rotorCombSearch(a.env, m.rpmNominal / 60, exclude);
+    if (!res || !res.fires) return null;
 
     const severity = res.meanOddProm >= ODD_ALARM_DB ? 'alarm' : 'watch';
     const evidence: Evidence[] = [];

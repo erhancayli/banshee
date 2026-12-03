@@ -7,7 +7,7 @@ needs_baseline: false
 signature:
   frequency: "g = once-per-revolution frequency of the affected rotor (normally fr, but drag can slow a small fan a lot, so g is searched in [0.3*fr, 1.15*fr] with step df/4 on the envelope spectrum); peaks at k*g, k = 1..6"
   harmonics: [1, 2, 3, 4, 5, 6]
-  rule: "prom_env = prom() on the envelope spectrum. comb(g) = sum_{k=1..6} max(prom_env(k*g) - 6, 0); g* = argmax comb(g). Fire when ALL hold: comb(g*) >= 80; prom_env(k*g*) >= 10 dB for at least 5 of k = 1..6; prom_env(k*g*) >= 10 dB for every odd k in {1, 3, 5}. confidence = clamp((comb(g*) - 80) / 60, 0, 1). If a baseline with envelope data exists and the same rule already fires on it with its own g* within 3 % of this g*, do not fire (normal pattern of this machine); skip this check when the baseline has no envelope data."
+  rule: "prom_env = prom() on the envelope spectrum. comb(g) = sum_{k=1..6} max(prom_env(k*g) - 6, 0); g* = argmax comb(g). Fire when ALL hold: comb(g*) >= 80; prom_env(k*g*) >= 10 dB for at least 5 of k = 1..6; prom_env(k*g*) >= 10 dB for every odd k in {1, 3, 5}. confidence = clamp((comb(g*) - 80) / 60, 0, 1). If the baseline has envelope data and the same rule already fires on it at g_b, exclude g in [0.85*g_b, 1.15*g_b] from the search (search the rest of [0.3, 1.15]*fr): the machine's own pattern is ignored, a new pattern at a different g is still found. Skip this when the baseline has no envelope data. Without a baseline, when the rule fires, add the note: 'If this machine is healthy, this may be its own normal once-per-revolution pattern: save a healthy fingerprint and listen again.'"
 severity:
   watch_db: 10         # mean of prom_env at k = 1, 3, 5 below 20 dB -> watch (every odd harmonic is at least 10 dB)
   alarm_db: 20         # mean of prom_env at k = 1, 3, 5 >= 20 dB -> alarm
@@ -37,9 +37,17 @@ Always confirm critical machines with a vibration specialist. *Watch* (every odd
 do steps 1 and 2 at the next stop. *Alarm* (strong odd harmonics): do all steps now, and do not run a damaged rotor.
 ## Notes for the detector
 - Works without a baseline: a clean machine has no strong odd-harmonic once-per-revolution comb in the envelope.
-- Baseline suppression: if a baseline with envelope data fires the same rule within 3 % of g*, stay silent.
-  The `Features` object currently has no envelope comb data. Add a small optional field (the baseline's g* and
-  comb(g*)). Until it exists, skip this check, as specified.
+- Baseline exclusion: if a baseline with envelope data fires the rule at g_b, g in [0.85*g_b, 1.15*g_b] is left
+  out of the comb search, so only a pattern at a different g can fire. `Features.rotorComb` stores the baseline's
+  g*, comb(g*) and whether the rule fired. Baselines without it skip the exclusion.
+- Field observation (real laptop cooler with two large fans at slightly different speeds, about 25-28 Hz, phone
+  on the grille in the airflow): with no paper flag the rule fired at 25.1 Hz, and after saving a healthy
+  fingerprint it fired again at 26.9 Hz. The two fans' normal once-per-revolution patterns look like a defect, and
+  a +-3 % match against the baseline missed the second fan. Hence the +-15 % exclusion. The paper flag slows the
+  fan to about 10.6 Hz, far outside the excluded band, so it is still found. Without a baseline the diagnosis adds
+  the note "If this machine is healthy, this may be its own normal once-per-revolution pattern: save a healthy
+  fingerprint and listen again."
+- Known limit: a real defect whose g lies within 15 % of the baseline's own pattern is not reported.
 - Severity: *alarm* if the mean of prom_env at k = 1, 3, 5 is >= 20 dB, otherwise *watch*.
 - Validated on real recordings: healthy fan comb 25 (silent); fan with a paper flag comb 141 at 10.6 Hz with 6 of 6
   harmonics >= 10 dB (fires). Speed range 900-3600 rpm, SNR -2...10 dB.

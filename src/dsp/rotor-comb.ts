@@ -31,7 +31,18 @@ function usableBins(f: Float64Array, fMax: number): number {
   return Math.min(f.length, Math.ceil(fMax / df) + 4);
 }
 
-export function rotorCombSearch(env: Spectrum, frNominalHz: number): RotorCombResult | null {
+/** Half-width of the band around a baseline's g that is left out of the search (0.85 .. 1.15 x g_b). */
+export const EXCLUDE_FRACTION = 0.15;
+
+/**
+ * @param exclude optional [lo, hi] in Hz: g values inside it are skipped (the machine's own
+ *   once-per-revolution pattern from a baseline). Returns null when nothing is left to search.
+ */
+export function rotorCombSearch(
+  env: Spectrum,
+  frNominalHz: number,
+  exclude?: readonly [number, number],
+): RotorCombResult | null {
   if (env.f.length < 4 || !(frNominalHz > 0)) return null;
   const { df } = env;
   // Truncating the spectrum keeps prom() cheap and does not change its result.
@@ -44,6 +55,7 @@ export function rotorCombSearch(env: Spectrum, frNominalHz: number): RotorCombRe
   let bestComb = -Infinity;
   let bestG = lo;
   for (let g = lo; g <= hi; g += step) {
+    if (exclude && g >= exclude[0] && g <= exclude[1]) continue;
     let comb = 0;
     for (let k = 1; k <= COMB_HARMONICS; k++) comb += Math.max(prom(f, S, k * g) - 6, 0);
     if (comb > bestComb) {
@@ -51,6 +63,7 @@ export function rotorCombSearch(env: Spectrum, frNominalHz: number): RotorCombRe
       bestG = g;
     }
   }
+  if (bestComb === -Infinity) return null;
   const proms: number[] = [];
   for (let k = 1; k <= COMB_HARMONICS; k++) proms.push(prom(f, S, k * bestG));
   const strongCount = proms.filter((p) => p >= HARMONIC_MIN_DB).length;
